@@ -6,6 +6,7 @@ Repo: https://github.com/YadeWira/omega-srep — see the main `README.md` there 
 
 ## Pages
 
+- **[[Usage]]** — CLI walkthrough: compress/decompress, choosing a `-mN` method, `-dup` mode, reproducible archives, worked examples
 - **[[Building From Source]]** — Linux (`make`), Windows (MinGW-w64, no Visual Studio needed), CMake alternative, verifying a build
 - **[[32-bit Support]]** — the opt-in i686 build: what works, what doesn't (`-hash=sha1`), and every bug found getting it there
 - **[[Archive Format]]** — the `.osr` on-disk layout, header/block/footer fields, and the `-dup` mode `ODUP`/`DUPR` trailer format
