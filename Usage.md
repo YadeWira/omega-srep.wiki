@@ -61,6 +61,7 @@ Each of `-m1`..`-m5` has three output-format variants, appended as a suffix:
 -hash=NAME           checksum algorithm stored per block: vmac (default), md5, sha1, siphash, sha512
 -hash-               don't store/check block checksums
 -v[0..2]             verbosity level
+-bar                 emit machine-parseable "PROGRESS <done> <total>" to stderr (see below)
 --version / -V       print version line and exit
 --help / -h / -?     print the full synopsis
 ```
@@ -89,6 +90,24 @@ osrep --seed=12345 -m4 file.tar file.osr
 ```
 
 By default each archive gets a random per-run hash seed, so compressing the same input twice produces different bytes even though both decompress correctly. `--seed=N` (uint64) makes the seed deterministic — same seed + same input → byte-identical archive across runs. Useful for content-addressed storage or reproducible builds.
+
+## Machine-parseable progress (`-bar`)
+
+For wrapping `osrep` as a subprocess (e.g. a build/backup pipeline that needs live progress, not just a final exit code):
+
+```bash
+osrep -bar -m4 backup.tar backup.osr
+```
+
+In addition to the normal human-readable `\r...` progress display, `-bar` emits lines of the form:
+
+```
+PROGRESS <done> <total>
+```
+
+to stderr — two plain integers separated by a single space, no thousands separators, no other text on the line. Emitted roughly every 0.5s while the operation runs, plus one guaranteed final line with `done==total` so a consumer knows it finished without guessing. `done`/`total` are always the same unit as each other (input bytes while compressing, compressed-stream bytes while decompressing) — stdout stays clean the whole time (see [[FAQ and Troubleshooting]]), so a subprocess wrapper can read stderr line-by-line for progress while treating stdout as pure archive data.
+
+This is the same flag name and line format as **ytool**'s own `-bar` (already consumed in production by zpaq-std, which embeds ytool as a subprocess) — adopted intentionally at ytool's suggestion, a follow-up to the VMAC cross-project collaboration in [[FAQ and Troubleshooting]], so a consumer that already parses ytool's `-bar` output recognizes `osrep` for free with no changes.
 
 ## Examples
 
