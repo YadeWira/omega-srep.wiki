@@ -1,6 +1,6 @@
 # 32-bit (i686) build support (task F6.12)
 
-Omega SREP's primary, tested target remains x86_64 (Windows 10/11 x64, Linux x64). This page covers the **opt-in** 32-bit x86 (i686) target: what changed to enable it, the bugs found and fixed getting it there (some via real cross-project collaboration), one bug found and left open, and the evidence — including runs on a real Windows 7 x64 VM and, later, real Windows hardware via another downstream project, not just Wine emulation.
+Omega SREP's primary, tested target remains x86_64 (Windows 10/11 x64, Linux x64). This page covers the **opt-in** 32-bit x86 (i686) target: what changed to enable it, six real bugs found and fixed getting it there (some via real cross-project collaboration), and the evidence — including runs on real Windows 7/10 x64 VMs and, later, real Windows hardware via downstream projects, not just Wine emulation. A separate, distinct decompression failure on `-m3f`-`-m5f` remains open and unreproduced — see the closing note below.
 
 Full source of truth: `docs/32bit-support.md` in the repo. This page is the wiki-adapted summary.
 
@@ -35,9 +35,13 @@ Confirmed empirically: reproduces at both `VMAC_NHBYTES=128` (library default) a
 
 **Validation**: full matrix (i686, Wine) `-m0`–`-m5` × `{vmac, md5, siphash, sha512}` × 5 corpus files, all PASS. `sha1` fails on every combination (Bug #3, below). Re-confirmed on a real Windows 7 Ultimate SP1 x64 VM (real WOW64, not Wine): the exact broken mode/hash combinations are now 12/12 PASS with byte-identical round trips.
 
-## Bug #3 (open, not fixed): `-hash=sha1` fails decompression checksum verification on 32-bit
+## Bug #3 (fixed): `-hash=sha1` failed decompression checksum verification on 32-bit
 
-Compresses fine, fails at decompress: `checksum of decompressed data is not the same as checksum of original data`. Deterministic, every mode, every corpus file, both Wine and real Win7 VM. Confirmed unrelated to the VMAC fix (zero lines touched in sha1-related code). Root cause not investigated. **Avoid `-hash=sha1` on 32-bit builds** — every other hash (`vmac` default, `md5`, `siphash`, `sha512`) is confirmed working.
+Compressed fine, failed at decompress: `checksum of decompressed data is not the same as checksum of original data`. Deterministic, every mode, every corpus file, both Wine and real Win7 VM. Confirmed unrelated to the VMAC fix (zero lines touched in sha1-related code at the time).
+
+**Root cause**: `tomcrypt_macros.h`'s `STORE32H`/`LOAD32H` — LibTomCrypt's big-endian load/store macros, used only by `sha1.c` (`md5.c` uses separate little-endian macros; `sha512.c`'s equivalent asm is `__x86_64__`-gated only, so it never hits this on 32-bit) — had hand-written GCC extended asm reading/writing through a pointer-held register operand with **no memory clobber declared**. Same undeclared-side-effect bug class as Bugs #2/#4 above — GCC's optimizer at `-O2`+ was free to reorder or cache memory accesses around the asm since, as written, it looked like a pure-register operation.
+
+**Fix**: added an explicit `"memory"` clobber to `STORE32H`/`LOAD32H`, plus the same defensive fix to the `__x86_64__`-only `STORE64H`/`LOAD64H` (used by `sha512.c`) even though no failure was observed there. Verified: the stored digest for `"abc"` matches the official SHA1 known-answer vector byte-for-byte (`a9993e364706816aba3e25717850c26c9cd0d89`); x86_64 confirmed byte-identical before/after for both `-hash=sha1` and `-hash=sha512`; 29/30 clean on a real Wine matrix (the one gap being the already-known `-m0` allocation flake, unrelated).
 
 ## Bug #4 (fixed): SSE4.2 hardware CRC32 asm had the same undeclared-register-modification risk as VMAC
 
@@ -52,6 +56,18 @@ Found via real cross-project collaboration with **ytool** (a separate SREP-deriv
 **Root cause**: `vmac.c`'s `__GNUC__ && __i386__` branch only defines `GET_REVERSED_64` — not its own `ADD128`/`MUL64`/`PMUL64` (unlike `__x86_64__`, which has hand-written asm for these). i386+GCC silently falls through to the file's generic portable-C fallback, and GCC's strict-aliasing optimizations at `-O2`+ miscompile it — corrupting plain-`uint64_t` carry arithmetic near pointer-cast buffers (`m`/`mptr`/`kptr` are repeatedly cast between `unsigned char*` and `uint64_t*` throughout the file), even though `ADD128`/`PMUL64` themselves don't do any pointer casting. Bisected: instrumented internal accumulator dump before `l3hash()` showed win32/win64 divergence (a classic missed-carry signature); `-O1` fixed it; `-O3 -fno-strict-aliasing` fixed it; `-O3` alone didn't.
 
 **Fix**: `#pragma GCC optimize ("no-strict-aliasing")` gated on `defined(__GNUC__) && defined(__i386__)`, applied at the top of `vmac.c` so it covers every function in the translation unit for i386+GCC, with zero effect on x86_64 (which never reaches the generic fallback). Source-level — not a build-flag someone could forget to pass. Verified byte-for-byte identical x86_64 output, the real failing archive decodes correctly on i686 with a byte-identical hash, and a full 120-cell matrix passes clean under Wine.
+
+## Bug #6 (fixed): CDC rolling hash used a word-width-dependent type, corrupting any archive decoded on a different architecture than it was encoded on
+
+Found via an external forum bug report describing two symptoms on 32-bit: `-m1`/`-m2` (and `f`/`o` suffixes) "crashing", and a downstream consumer (ytool)'s own external-dedup modes hanging on decompress (0% CPU, 0-byte output, no error). Fixed in `v1.0.5`.
+
+**Root cause**: `compress_cdc.cpp`'s content-defined chunking path used `PolynomialRollingHash<size_t>`. `size_t` is 32-bit on i686 and 64-bit on x86_64, and the polynomial hash's arithmetic is implicitly modulo its template type's width — so identical input bytes produce **different chunk-boundary decisions** depending on which architecture compiled the binary. Since chunk boundaries are re-derived from the hash at decode time (never stored), a mismatch doesn't fail loudly — it makes the decoder look for matches at the wrong offsets, silently producing garbage (or, if the bogus offsets drive an unexpected loop state, a hang) instead of an error. Same undeclared-behavior bug *family* as Bugs #2/#4/#5, but a logic/type-width issue rather than an asm-constraint one.
+
+**Fix**: pinned the rolling hash's template parameter to `uint64` instead of `size_t`, so chunk-boundary decisions are identical on every architecture regardless of native pointer width. `-m0`'s separately-instantiated hash was never affected.
+
+**Verification**: real cross-architecture round-trips (64-bit compress → 32-bit decompress and the reverse) across all of `-m1`/`-m1f`/`-m1o`/`-m2`/`-m2f`/`-m2o` — 12/12 clean. Separately, ytool (the downstream consumer whose report prompted this) rebuilt fresh and re-tested the reported hang on a **real Windows 7 x64 VM** across multiple codecs — clean, bit-exact, no hang.
+
+A second, distinct symptom from the same bug report — `-m3f`-`-m5f` decompression failing (0-byte output, or a partial extract followed by a checksum error) — was investigated in parallel but **not reproduced** by either side despite real effort (small/large files, real cross-arch, forced-low `-mem` to exercise Future-LZ's disk-spill path). **Open**, blocked on an actual repro file or exact parameters — not believed to share Bug #6's root cause (that bug's symptom was silent corruption or a hang, not a clean failure with a proper CRC error on part of the data).
 
 ## Building a 32-bit binary
 
@@ -75,15 +91,17 @@ On a case-sensitive filesystem you'll also need the lowercase `ShObjIdl.h` shim 
 
 ## Summary: what works today
 
-| mode | default hash (vmac) | md5 / siphash / sha512 | sha1 |
-|---|---|---|---|
-| -m0 | ✅ | ✅ | ❌ (Bug #3, open) |
-| -m1 | ✅ | ✅ | ❌ |
-| -m2 | ✅ | ✅ | ❌ |
-| -m3 | ✅ | ✅ | ❌ |
-| -m4 | ✅ | ✅ | ❌ |
-| -m5 | ✅ | ✅ | ❌ |
+| mode | vmac (default) / md5 / siphash / sha512 / sha1 |
+|---|---|
+| -m0 | ✅ |
+| -m1 | ✅ |
+| -m2 | ✅ |
+| -m3 | ✅ |
+| -m4 | ✅ |
+| -m5 | ✅ |
 
-32-bit support is real and usable for every mode with any hash except `-hash=sha1`. Not yet covered by automated CI/local hardening — this is a manually cross-compiled, manually tested target, unlike the primary x86_64 path.
+32-bit support is real and usable for every mode with every hash — `-hash=sha1` (Bug #3) was the last documented hash-related gap and is now fixed. Not yet covered by automated CI/local hardening — this is a manually cross-compiled, manually tested target, unlike the primary x86_64 path.
 
-(This table originally said ✅ for `vmac` before Bug #5 was found and fixed — the earlier testing didn't happen to exercise the exact carry pattern Bug #5 needed to manifest. A "passing" matrix on the corpora tested at the time doesn't guarantee every code path was exercised; this bug specifically needed real cross-project testing with different content to surface.)
+`-m3f`-`-m5f`'s decompression-failure report (see Bug #6's closing note) is a separate, still-open, unreproduced issue — not reflected in the table above, which covers the default/Index-LZ suffix. Avoid relying on `-m3f`-`-m5f` on 32-bit until that's resolved.
+
+(This table originally said ✅ for `vmac` before Bug #5 was found and fixed, and originally showed sha1 as ❌ across the board before Bug #3 was fixed — a "passing" matrix at any point in time doesn't guarantee every code path was exercised; several of these bugs specifically needed real cross-project testing with different content, or a different architecture pairing, to surface.)
