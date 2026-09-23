@@ -2,6 +2,84 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.1.0 — 2026-09-22
+
+**`--verify`: check a v5 archive without reconstructing it.** The feature the
+v5 container existed for. Validates the three CRC-32Cs, the framing, the block
+counts and every match record in one read of the archive; 148 of 200
+single-byte flips caught, 5 of 5 truncations, trailing junk and empty files
+rejected. It does **not** cover the stored block bytes and says so. 5× faster
+than a decompress on a barely-compressible archive, 180× on a deduplicated
+backup. v1–v4 are refused: they carry no checksum anywhere.
+
+Also: `tests/stderr_conformance.sh`, which compares what the two binaries
+*say* and not only what they write; and a correction to
+`docs/format-spec-v5.md`, which claimed v4 caps the match offset at 2³² (it
+does not — the offset is 64-bit; v4's real caps are `lit_len` and match
+length).
+
+## 2.0.1 — 2026-09-22
+
+**`-index=` works again** — a regression 2.0.0 introduced, not a feature: the
+C++ 1.0.7 had the option and the Rust port refused it, so upgrading took it
+away. Two long-standing C++ bugs were fixed alongside, in both
+implementations: `-index=` with the default container compressed with exit 0
+and produced an archive that could not be decompressed, and `-c1`..`-c7` were
+a division by zero (SIGFPE in the C++, a panic in the port).
+
+## 2.0.0 — 2026-09-18
+
+**Two breaking changes.** `--format=v5` becomes the default container — 1.0.x
+cannot read it, which is what makes this a major. It breaks loudly: a 1.0.x
+binary handed a v5 archive exits 4 with *"Not an Omega SREP compressed file
+(.osr)"* and writes nothing. `--format=v4` is the permanent escape hatch.
+
+**The released binaries become the Rust implementation.** The C++ is not
+deleted — it is the oracle every ported module is diffed against — but it is
+no longer published and stays at 1.0.7.
+
+## 1.0.7 — 2026-09-14
+
+The Rust port reaches the Future/Index-LZ decoder, the memory manager and its
+VM spill, plus four digests. Last release in which the C++ was the shipped
+binary.
+
+## 1.0.6 — 2026-09-13
+
+**`-vmfile=` and `-vmblock=` were unreachable** — matched after another option
+and never applied. Found by the porting effort. (This is also the release in
+which the `"Decompression memory ..."` stderr line silently changed shape: the
+fix made `maximum_save` reachable, and `print_info` appends `" with -m<N>"`
+only when it is set. Nobody edited that text.)
+
+## 1.0.5 — 2026-07-14
+
+**CDC rolling-hash cross-architecture corruption.** `PolynomialRollingHash<size_t>`
+has a modulo that depends on `size_t`'s width, so `-m1`/`-m2` produced
+different chunk boundaries on 32- and 64-bit builds — silently corrupting any
+archive compressed on one word size and decompressed on the other.
+
+## 1.0.4 — 2026-07-12
+
+`-dup`'s internal dedup lookup hash sped up 15–25%, with no change to output.
+
+## 1.0.3 — 2026-07-12
+
+Maintenance release.
+
+## 1.0.2 — 2026-07-12
+
+Windows binaries ship with a real, Windows-native PGO profile.
+
+## 1.0.1 — 2026-07-11
+
+LTO, and thread-count tuning for the `prepare_buffer` stripe pool.
+
+## 1.0.0 — 2026-07-11
+
+First stable release. **`-bar`**: machine-parseable `PROGRESS <done> <total>`
+on stderr, for subprocess integration.
+
 ## 1.0a-beta.7 — 2026-07-10
 
 Small same-day hardening follow-up to beta.6, requested by downstream consumer **ytool** so their shallow-clone build pipeline had a tag to pin to.

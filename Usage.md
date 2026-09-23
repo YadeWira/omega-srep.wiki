@@ -47,7 +47,10 @@ Each of `-m1`..`-m5` has three output-format variants, appended as a suffix:
 
 ```
 -l NUM               minimum LZ match length (power of 2 recommended)
--c NUM               hash chunk size (default: smallest that still finds all matches)
+-c NUM               hash chunk size (default: smallest that still finds all matches).
+                     Must be 0 (default) or at least 8 -- the slice hash divides
+                     by NUM/8, so 1..7 used to be a division by zero (SIGFPE in
+                     the C++, a panic in the port). Refused with exit 2 since 2.0.1
 -aX[/Y]              compression accelerator size/granularity (-a0 = slowest, least memory)
 -ia-                 disable I/O acceleration (reduces memory; -m5* only)
 -d BYTES             in-memory dictionary size (REP algorithm), e.g. -d3gb, -d4gb
@@ -55,6 +58,13 @@ Each of `-m1`..`-m5` has three output-format variants, appended as a suffix:
                      -mem75% (default) = up to 75% of RAM; -mem600mb = literal; -mem75%-600mb = 75% minus 600mb
 -d                   decompress
 -i                   print info about a compressed file: osrep -i datafile.osr
+--verify             check a v5 archive without decompressing it (see below)
+--format=v4|v5       container to write. Default v5 since 2.0.0; v4 is what the
+                     1.0.x releases read and is supported permanently. Both are
+                     always readable -- this only selects what osrep *writes*
+-index=FILE          write/read the per-block match lists in a separate file.
+                     Needs -mNf or -mNo; refused for the default container,
+                     whose decoder reads its lists from the archive itself
 -delete              delete the source file after a successful (de)compress
 -s BYTES             explicit filesize when compressing from stdin
 -b BYTES             compression block size
@@ -82,6 +92,43 @@ osrep -d backup.osr backup.tar        # decompression auto-detects the ODUP trai
 - Tunables: `--chunk-avg=N`, `--chunk-min=N`, `--chunk-max=N`, `--chunk-buf=N` (defaults: 4 KiB / 1 KiB / 16 KiB / 8 MiB, matching FA).
 - `--chunk-hash=fnv` (default) or `--chunk-hash=gear` — `gear` catches duplicate content that isn't aligned to the `--chunk-buf` grid, at no cost to the default path or on-disk format. See [[Archive Format]] §4.
 - `--dup-paranoid` — byte-compares every dedup hit against the previously-written chunk instead of trusting the 64-bit chunk hash (one extra disk seek per hit; use for archival workloads where any silent corruption is unacceptable).
+
+## Checking an archive (`--verify`)
+
+Since 2.1.0, a v5 archive can be checked **without reconstructing it**:
+
+```bash
+$ osrep --verify backup.osr
+backup.osr: v5 archive intact. 738 blocks, 63257 records, 6184243200 bytes of original data.
+  Checked without decompressing: header, footer and meta CRC-32C, framing,
+  block count, every record, and that the file ends where the footer says.
+  Not checked: the stored block bytes carry no checksum, so damage inside a
+  literal run needs a decompress (where the per-block digests catch it).
+```
+
+Exit 0 if sound, 4 if damaged. It validates the three CRC-32Cs, the magic
+numbers and flag bits, the two block counts agreeing, every match record
+against the same range rules the decoder applies, and that the file ends
+exactly where the footer says. Measured: 148 of 200 single-byte flips caught,
+5 of 5 truncations, trailing junk and empty files rejected.
+
+**Read the second line of the output.** Nothing in v5 checksums the stored
+block bytes, so a bit flipped inside a literal run survives `--verify` — that
+is the other 52 of those 200 flips — and is only found by a full `-d`. If you
+need certainty rather than a fast sanity check, decompress.
+
+`--verify` costs one read of the *archive* while `-d` costs a full
+reconstruction of the *original*, so the benefit grows with the compression
+ratio:
+
+| archive | original | `--verify` | `-d` | |
+|---|---|---|---|---|
+| 733 MiB, barely compressible | 982 MiB | 0.45 s | 2.40 s | 5× |
+| 733 MiB, deduplicated backup | 5.75 GiB | 0.43 s | 77.31 s | **180×** |
+
+**v1–v4 archives are refused** with exit 2, not given a false "intact": those
+containers carry no checksum anywhere, so the only way to check one is to
+decompress it. That is the concrete thing the v5 container buys.
 
 ## Reproducible archives
 

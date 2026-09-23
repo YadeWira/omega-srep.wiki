@@ -1,6 +1,6 @@
 # 32-bit (i686) build support (task F6.12)
 
-Omega SREP's primary, tested target remains x86_64 (Windows 10/11 x64, Linux x64). This page covers the **opt-in** 32-bit x86 (i686) target: what changed to enable it, six real bugs found and fixed getting it there (some via real cross-project collaboration), and the evidence — including runs on real Windows 7/10 x64 VMs and, later, real Windows hardware via downstream projects, not just Wine emulation. A separate, distinct decompression failure on `-m3f`-`-m5f` remains open and unreproduced — see the closing note below.
+Omega SREP's primary, tested target remains x86_64 (Linux x64 and Windows x64; the Rust builds shipped since 2.0.0 target **Windows 7 and later** and are verified on a real Win7 SP1 machine each release). This page covers the **opt-in** 32-bit x86 (i686) target: what changed to enable it, six real bugs found and fixed getting it there (some via real cross-project collaboration), and the evidence — including runs on real Windows 7/10 x64 VMs and, later, real Windows hardware via downstream projects, not just Wine emulation. A separate, distinct decompression failure on `-m3f`-`-m5f` remains open and unreproduced — see the closing note below.
 
 Full source of truth: `docs/32bit-support.md` in the repo. This page is the wiki-adapted summary.
 

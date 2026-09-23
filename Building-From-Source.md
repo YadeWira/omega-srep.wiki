@@ -1,13 +1,59 @@
 # Building from source
 
-## Linux
+> **Read this first.** Since 2.0.0 the released binary is the **Rust**
+> implementation. `make` still works and still produces a usable `osrep`, but
+> it builds the **C++**, which is no longer released, reports `1.0.7`, and
+> writes the v4 container. If you follow the `make` path expecting the shipped
+> tool, you will get a different one. The C++ is kept as the oracle the Rust
+> port is tested against, not as the product.
+
+## The released binary (Rust)
 
 ```bash
-make
+cargo build --release
+# install -m755 target/release/osrep /usr/local/bin/
+```
+
+The toolchain is pinned in `rust-toolchain.toml` to **1.77.2**, deliberately:
+it is the last Rust release that supports Windows 7 for `*-pc-windows-gnu`
+(1.78 raised the floor to Windows 10). Do not bump it casually — Win7 support
+is a project requirement.
+
+### Windows, cross-compiled from Linux
+
+Same MinGW-w64 toolchain the C++ build uses; `.cargo/config.toml` wires up the
+linkers, so no Visual Studio is required:
+
+```bash
+cargo build --release --target x86_64-pc-windows-gnu
+cargo build --release --target i686-pc-windows-gnu
+```
+
+Both Windows binaries are run on a real Windows 7 SP1 machine before each
+release, not only cross-compiled.
+
+### A size difference that surprises people
+
+`cargo build --release` lands a ~760 KB binary in `target/release/`, while the
+released assets, built with an explicit `--target`, are ~2.4 MB. The code is
+identical — cargo defaults `split-debuginfo` differently in the two cases, so
+the explicit-target build embeds debug info the plain one leaves in separate
+files. The releases ship unstripped on purpose, so a backtrace from a user is
+symbolicated.
+
+## The C++ oracle
+
+Needed only to run the differential tests, not to use `osrep`:
+
+```bash
+make            # produces bin/osrep
 # make install
 ```
 
 A `PREFIX` may be passed to `make`. Tested on Debian Linux with `g++`/`clang++`. On non-x86 targets the build fails by design at the preprocessor (see [[32-bit Support]] for the one exception — opt-in i686).
+
+Point the CLI-level test scripts at either build with `OSREP_BIN`; that is how
+the Rust port is run through the suite the C++ was developed against.
 
 ## Windows (FOSS toolchains, no Visual Studio needed)
 
