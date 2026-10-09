@@ -2,6 +2,19 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.1.2 — 2026-10-09
+
+**A v5 archive compressed through a pipe could not be decompressed — take
+this one if you compress from stdin.** With stdin as the input and no `-s`,
+the v5 header took its block count and size from the 25 GiB size assumed for
+stdin while the footer recorded the real ones, so `osrep - - < file > out.osr`
+exited 0 and wrote an archive that `-d` refused: silent data loss in every
+release since 2.0.0. Regular files, `--format=v4` and an exact `-s` were never
+affected; archives already written that way cannot be recovered and must be
+re-created. Also: `-s` smaller than the stdin input panicked (exit 101); it is
+now exit 2. Both found by the Pascal port's CLI tests. Archives of regular
+files are byte-identical to 2.1.1's.
+
 ## 2.1.1 — 2026-10-09
 
 **The decoders no longer crash on crafted archives.** `-d` used to abort with
