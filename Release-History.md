@@ -2,6 +2,19 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.1.1 — 2026-10-09
+
+**The decoders no longer crash on crafted archives.** `-d` used to abort with
+a Rust panic (exit 101) on archives built to hit an unchecked case; they now
+fail with a clean error, exit 4. The worst one took down the **Windows x86
+build with a 109-byte archive** declaring a 3 GiB block: on 32 bits,
+allocating any declared length of 2 GiB or more was fatal, and so was
+`-vmblock=2048m` and up as soon as anything spilled. The others: a v4 footer
+size near 2⁶⁴, a declared digest shorter than its hash, a v1 header with
+`base_len` 0, and a forged spill record under `-vmblock=0`. Found by the
+adversarial review of the Pascal port. Nothing that decoded before changes;
+archives are byte-identical to 2.1.0's.
+
 ## 2.1.0 — 2026-09-22
 
 **`--verify`: check a v5 archive without reconstructing it.** The feature the
