@@ -1,17 +1,42 @@
 # Building from source
 
-> **Read this first.** Since 2.0.0 the released binary is the **Rust**
-> implementation. `make` still works and still produces a usable `osrep`, but
-> it builds the **C++**, which is no longer released, reports `1.0.7`, and
-> writes the v4 container. If you follow the `make` path expecting the shipped
-> tool, you will get a different one. The C++ is kept as the oracle the Rust
-> port is tested against, not as the product.
+> **Read this first.** Since 2.2.0 the released binary is the **Free Pascal**
+> implementation in `pascal/`. `cargo build` still produces a usable `osrep`
+> (the Rust that shipped 2.0.0-2.1.2, same archives, kept as the oracle), and
+> `make` builds the **C++**, which reports `1.0.7` and writes the v4
+> container. Neither is the product; they are what the Pascal is tested
+> against.
 
-## The released binary (Rust)
+## The released binary (Free Pascal)
+
+Needs **Free Pascal 3.2.2** for Linux x64, plus its two Windows cross
+compilers for the `.exe` files:
 
 ```bash
-cargo build --release
-# install -m755 target/release/osrep /usr/local/bin/
+bash pascal/build.sh      # all three targets, into pascal/bin/
+# install -m755 pascal/bin/osrep-linux-x86_64 /usr/local/bin/osrep
+```
+
+`build.sh` builds `osrep-linux-x86_64`, `osrep-windows-x86_64.exe` and
+`osrep-windows-x86.exe` (plus the small tools the conformance suites use).
+Point `OSREP_FPC_CROSS` at the directory holding `ppcrossx64`, `ppcross386`
+and `units/{x86_64-win64,i386-win32}/`; no `fpc.cfg` is needed. The cross
+compilers can be built from the `fpcbuild-3.2.2` sources with
+`make crossinstall OS_TARGET=win64 CPU_TARGET=x86_64` and
+`make crossinstall OS_TARGET=win32 CPU_TARGET=i386`. FPC links Windows
+executables with its own linker, so no MinGW is needed. The flags are fixed
+in the script (`-Mobjfpc -O2`): in FPC's default mode `Integer` is 16 bits,
+and `pascal/src/widths.pas` turns that into a compile error rather than a
+different file format. Both Windows binaries are run on a real Windows 7 SP1
+machine before each release.
+
+The plan, the phases and every trap found on the way are in
+`docs/pascal-port.md`.
+
+## The Rust oracle
+
+```bash
+cargo build --release --target x86_64-unknown-linux-gnu -p osrep-cli
 ```
 
 The toolchain is pinned in `rust-toolchain.toml` to **1.77.2**, deliberately:
@@ -34,12 +59,10 @@ release, not only cross-compiled.
 
 ### A size difference that surprises people
 
-`cargo build --release` lands a ~760 KB binary in `target/release/`, while the
-released assets, built with an explicit `--target`, are ~2.4 MB. The code is
-identical — cargo defaults `split-debuginfo` differently in the two cases, so
-the explicit-target build embeds debug info the plain one leaves in separate
-files. The releases ship unstripped on purpose, so a backtrace from a user is
-symbolicated.
+`cargo build --release` lands a ~760 KB binary in `target/release/`, while a
+build with an explicit `--target` is ~2.4 MB, and the test scripts use the
+latter. The code is identical — cargo defaults `split-debuginfo` differently
+in the two cases.
 
 ## The C++ oracle
 
@@ -52,8 +75,10 @@ make            # produces bin/osrep
 
 A `PREFIX` may be passed to `make`. Tested on Debian Linux with `g++`/`clang++`. On non-x86 targets the build fails by design at the preprocessor (see [[32-bit Support]] for the one exception — opt-in i686).
 
-Point the CLI-level test scripts at either build with `OSREP_BIN`; that is how
-the Rust port is run through the suite the C++ was developed against.
+Point the CLI-level test scripts at either oracle with `OSREP_BIN`; that is
+how the Rust port is run through the suite the C++ was developed against.
+`tests/rust_cli_conformance.sh` runs the Pascal binary through the whole Rust
+gate with `OSREP_PORT_BIN=pascal/bin/osrep-linux-x86_64`.
 
 ## Windows (FOSS toolchains, no Visual Studio needed)
 

@@ -2,6 +2,23 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.2.0 — 2026-10-10
+
+**The released binaries are now the Free Pascal implementation; archives are
+byte-identical to 2.1.x's.** Why: Windows 7 and 32-bit Windows are project
+requirements, and Rust upstream is leaving both. The Rust stays in-tree as the
+oracle; the Pascal passes its whole CLI gate, with the same stderr and exit
+codes. `-m3`/`-m4`/`-m5` compress 1.6-1.9x faster than 2.1.2, `-d` as fast or
+faster, `-m0`/`-m1`/`-m2` 25-40% slower; memory the same or lower. The Linux
+binary is static; the Windows ones import only kernel32, user32 and oleaut32,
+with DEP and ASLR. Fixed in both implementations: valid `-dup` archives that
+failed to decompress with a small `-vmblock`; `-dup` losing input after a
+short read; `-m3` with a match length that does not divide the chunk writing
+undecodable archives; unusual `-l`/`-c` values panicking; `-i /dev/zero`
+growing without bound. Known issues for 2.2.1: a few non-default `-l`/`-c`/`-b`
+combinations still write undecodable archives (as 2.1.2 and the C++ do). Real
+Win7: 378/380 checks, including Unicode file names and anonymous pipes.
+
 ## 2.1.2 — 2026-10-09
 
 **A v5 archive compressed through a pipe could not be decompressed — take
