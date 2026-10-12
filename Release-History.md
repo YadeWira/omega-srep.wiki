@@ -2,6 +2,21 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.2.1 — 2026-10-12
+
+**Data-loss fixes. If you used one of these options, run `osrep -d` on the
+archives before deleting their input.** A sweep of the option space found
+archives written with exit 0 that do not decode: `-m3` with a `-b` that is not
+a multiple of the chunk (`-m3 -b65537b`, `-l8192 -b100kb`; with `-hash-` it
+decoded to wrong bytes); CDC `-m1`/`-m2` with `-c` and `-l` above 512, `-dl`
+below 16 or `-l` below 16; and `-dup` treating a chunk and the same chunk plus
+1-7 zero bytes as one (wrong bytes at exit 0, with 2049 zero bytes enough;
+`--dup-paranoid` was safe). Also: `-dh1b`..`-dh4b` crashed; invalid
+`--chunk-*` with `-dup` is now exit 2; `-b2g` on 32-bit Windows is a clean
+OutOfMemory. All were in 2.1.x and the C++ 1.0.7 too. **Every archive that
+decoded before is written byte-identically**, the format is unchanged. Real
+Win7: 464/466 checks (the two are the intended 32-bit `-b2g` refusal).
+
 ## 2.2.0 — 2026-10-10
 
 **The released binaries are now the Free Pascal implementation; archives are
@@ -15,8 +30,8 @@ with DEP and ASLR. Fixed in both implementations: valid `-dup` archives that
 failed to decompress with a small `-vmblock`; `-dup` losing input after a
 short read; `-m3` with a match length that does not divide the chunk writing
 undecodable archives; unusual `-l`/`-c` values panicking; `-i /dev/zero`
-growing without bound. Known issues for 2.2.1: a few non-default `-l`/`-c`/`-b`
-combinations still write undecodable archives (as 2.1.2 and the C++ do). Real
+growing without bound. Known issues, fixed in 2.2.1: some non-default `-l`/`-c`/`-b`
+combinations still wrote undecodable archives (as 2.1.2 and the C++ do). Real
 Win7: 378/380 checks, including Unicode file names and anonymous pipes.
 
 ## 2.1.2 — 2026-10-09
