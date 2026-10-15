@@ -52,4 +52,4 @@ At `-m3` the difference shrinks to 39 bytes — well below the ~3.6 KiB of incom
 
 On this real 1.79 GiB workload: compress output byte-identical in size, compress speed essentially equivalent (Omega slightly faster, newer toolchain), compress RAM 19% lower on Omega, decompress within 4% (noise), downstream zpaq output within 0.000005% at `-m3`.
 
-**Omega SREP preserves upstream's compression behavior end-to-end.** The algorithmic core is intact; the additions ([[Dedup Mode Design|`-dup` mode]], ThreadsWin32 port, Windows build, sanitizer-clean code paths) are layered on top without disturbing what already worked.
+**Omega SREP preserves upstream's compression behavior end-to-end.** The algorithmic core is intact; the additions ([[`-dup` mode|Dedup Mode Design]], ThreadsWin32 port, Windows build, sanitizer-clean code paths) are layered on top without disturbing what already worked.

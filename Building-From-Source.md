@@ -159,4 +159,4 @@ The maintainer builds from a Git for Windows bash session, which ships GNU coreu
 
 ## 32-bit (i686) cross-compile
 
-Not wired into the Makefile as a named target yet. See [[32-bit Support]] for the direct cross-compile command and what's confirmed working.
+The C++ oracle has a named target: `make -C oracles/cxx bin/osrep32.exe` (MinGW-w64 i686). See [[32-bit Support]] for details and what is confirmed working.

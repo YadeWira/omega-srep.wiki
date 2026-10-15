@@ -71,7 +71,7 @@ A second, distinct symptom from the same bug report — `-m3f`-`-m5f` decompress
 
 ## Building a 32-bit binary
 
-Not yet wired into the Makefile as a named target. Cross-compile directly, from `oracles/cxx/`:
+`make -C oracles/cxx bin/osrep32.exe` builds it. The equivalent direct cross-compile, from `oracles/cxx/`:
 
 ```bash
 cd oracles/cxx
