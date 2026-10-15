@@ -163,7 +163,7 @@ for record in chunk_table:
         copy out[offset..offset+length] to out; out_pos += length
 ```
 
-`dedup::decode_streaming` (`Compression/SREP/dedup.cpp`) streams unique chunks to the output sequentially and `fseek`s back into the output on each ref to copy previously-written bytes forward — peak RAM is independent of input size. See [[Dedup Mode Design]] for the full pipeline.
+`dedup::decode_streaming` (`oracles/cxx/Compression/SREP/dedup.cpp`) streams unique chunks to the output sequentially and `fseek`s back into the output on each ref to copy previously-written bytes forward — peak RAM is independent of input size. See [[Dedup Mode Design]] for the full pipeline.
 
 ## 4. CDC parameters (informational, encoder-side only)
 

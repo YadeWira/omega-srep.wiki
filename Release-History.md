@@ -175,7 +175,7 @@ Correctness fixes surfaced during the beta.2 soak window.
 
 - **Fixed**: `>2 GiB` seek silently truncated decompression on Windows MinGW (`off_t` stayed 32-bit despite `_FILE_OFFSET_BITS=64`) — a 3.7 GiB doubled-tar input came out 46 MB short. Fixed with a portable `osrep_fseek64` helper.
 - **Fixed**: `std::bad_alloc` abort on a corrupted `.dupref` `chunk_count` (found by libFuzzer in 4 executions) — added bounds validation before allocation; 81.9M-run re-fuzz clean.
-- **Added**: `tests/fuzz_decode.cc` libFuzzer harness and `tests/fuzz_regression.sh` replay-harness for captured crash artifacts.
+- **Added**: `tests/fuzz_decode.cc` (now `oracles/cxx/tools/fuzz_decode.cc`) libFuzzer harness and `tests/fuzz_regression.sh` replay-harness for captured crash artifacts.
 
 ## 1.0a-beta.2 — 2026-04-27
 

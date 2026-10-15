@@ -6,16 +6,16 @@ Full source of truth: `docs/32bit-support.md` in the repo. This page is the wiki
 
 ## Why 32-bit at all
 
-The `_32_or_64`/`_32_only` macro hooks and the `NUMBER` (loop-index) typedef already existed in `Compression/SREP/srep.cpp`, hardcoded to always take the 64-bit branch, alongside an explicit `#error` guard rejecting anything but x86_64 — vestiges of upstream SREP, which historically supported 32-bit targets. Re-enabling 32-bit surfaced real, previously-latent bugs that had never been exercised because this code had never actually been compiled and run for i686 before.
+The `_32_or_64`/`_32_only` macro hooks and the `NUMBER` (loop-index) typedef already existed in `oracles/cxx/Compression/SREP/srep.cpp`, hardcoded to always take the 64-bit branch, alongside an explicit `#error` guard rejecting anything but x86_64 — vestiges of upstream SREP, which historically supported 32-bit targets. Re-enabling 32-bit surfaced real, previously-latent bugs that had never been exercised because this code had never actually been compiled and run for i686 before.
 
 ## What changed
 
-- `#error` guards in `Compression/Common.h` and `Compression/SREP/srep.cpp` now accept `_M_IX86`/`__i386__`/`__i686__` alongside the x86_64 macros.
-- `Compression/Common.h`: non-Windows `BigAlloc`/`BigAllocZero` gained the same `size > size_t(-1)` overflow guard the Windows `BigAlloc` already had, so an oversized allocation request on 32-bit Linux fails cleanly instead of silently narrowing to a too-small buffer.
-- `Compression/SREP/srep.cpp`: `_32_or_64`/`_32_only` are real `#if`/`#else` conditionals now, so `vm_mem = 1536*mb` actually caps on 32-bit builds. A new `dictsize` clamp mirrors it.
-- `CMakeLists.txt`: the `CMAKE_SIZEOF_VOID_P EQUAL 8`-only gate now also accepts 4-byte pointers.
+- `#error` guards in `oracles/cxx/Compression/Common.h` and `oracles/cxx/Compression/SREP/srep.cpp` now accept `_M_IX86`/`__i386__`/`__i686__` alongside the x86_64 macros.
+- `oracles/cxx/Compression/Common.h`: non-Windows `BigAlloc`/`BigAllocZero` gained the same `size > size_t(-1)` overflow guard the Windows `BigAlloc` already had, so an oversized allocation request on 32-bit Linux fails cleanly instead of silently narrowing to a too-small buffer.
+- `oracles/cxx/Compression/SREP/srep.cpp`: `_32_or_64`/`_32_only` are real `#if`/`#else` conditionals now, so `vm_mem = 1536*mb` actually caps on 32-bit builds. A new `dictsize` clamp mirrors it.
+- `oracles/cxx/CMakeLists.txt`: the `CMAKE_SIZEOF_VOID_P EQUAL 8`-only gate now also accepts 4-byte pointers.
 
-None of this touches the x86_64 path — confirmed via `make clean && make bin/osrep bin/dedup_test` + `tests/roundtrip.sh` (30/30 clean) at every step.
+None of this touches the x86_64 path — confirmed via `make clean && make bin/osrep bin/dedup_test` (today: `make -C oracles/cxx ...`) + `tests/roundtrip.sh` (30/30 clean) at every step.
 
 ## Bug #1 (fixed): `-d`/`-mem=` values ≥ 4 GiB silently wrapped
 
@@ -71,9 +71,10 @@ A second, distinct symptom from the same bug report — `-m3f`-`-m5f` decompress
 
 ## Building a 32-bit binary
 
-Not yet wired into the Makefile as a named target. Cross-compile directly:
+Not yet wired into the Makefile as a named target. Cross-compile directly, from `oracles/cxx/`:
 
 ```bash
+cd oracles/cxx
 i686-w64-mingw32-g++ -DFREEARC_WIN -DUNICODE -D_UNICODE \
   -DFREEARC_INTEL_BYTE_ORDER -D_FILE_OFFSET_BITS=64 \
   -ICompression -ICompression/_Encryption \
@@ -85,7 +86,7 @@ i686-w64-mingw32-g++ -DFREEARC_WIN -DUNICODE -D_UNICODE \
   -o osrep32.exe
 ```
 
-On a case-sensitive filesystem you'll also need the lowercase `ShObjIdl.h` shim `tests/local_hardening.sh`'s mingw stage documents, for `Compression/Common.cpp:1052`'s mixed-case include.
+On a case-sensitive filesystem you'll also need the lowercase `ShObjIdl.h` shim `tests/local_hardening.sh`'s mingw stage documents, for `oracles/cxx/Compression/Common.cpp:1052`'s mixed-case include.
 
 `-funroll-all-loops` is required alongside `-O3`/`-msse2` — without it, `compress_cdc.cpp` fails to compile on i686 at all (`error: unsupported size for integer register`). The Makefile always bundles these two flags together, so this only matters if compiling by hand with a different flag subset.
 
