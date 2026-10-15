@@ -51,8 +51,12 @@ Each of `-m1`..`-m5` has three output-format variants, appended as a suffix:
                      Must be 0 (default) or at least 8 -- the slice hash divides
                      by NUM/8, so 1..7 used to be a division by zero (SIGFPE in
                      the C++, a panic in the port). Refused with exit 2 since 2.0.1
--aX[/Y]              compression accelerator size/granularity (-a0 = slowest, least memory)
--ia-                 disable I/O acceleration (reduces memory; -m5* only)
+-aN[/M]              match-finder accelerator (-m3/-m4/-m5): N bytes of bit array
+                     per chunk and scan variant M (default N, at most 16); -a0
+                     turns it off. Changes the archive (honoured since 2.3.0)
+-ia-, -ia+           -ia- turns off the slice filter of -m5 (and of -m4 with -c
+                     well below -l); -ia+ is the default. Changes the archive
+                     (honoured since 2.3.0)
 -d BYTES             in-memory dictionary size (REP algorithm), e.g. -d3gb, -d4gb
 -mem BYTES           RAM budget for future-LZ/index-LZ decompression (extra spills to a VM file)
                      -mem75% (default) = up to 75% of RAM; -mem600mb = literal; -mem75%-600mb = 75% minus 600mb

@@ -2,6 +2,21 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.3.0 — 2026-10-15
+
+**Byte-exact with the C++ 1.0.7 again, also with the default options — and
+the same input can now give a different archive than with 2.2.1.** Every 2.x
+missed a few C++ behaviours that are now followed: the tie order of
+libstdc++'s `std::sort` in the second pass (22 of 220 real files differed),
+the bit-array-filtered match scan the C++ runs by default (it matters mostly
+with `-l16`..`-l128` or a small `-c`), `-m3`'s digest check before replacing
+a match-table entry, and `-aN[/M]` and `-ia-`, which were parsed and
+ignored. Every archive decodes with either release; the format is unchanged.
+The default `-m3`/`-m4`/`-m5` is 1.2-2.1x faster. In-tree, the C++ and Rust
+oracles moved to `oracles/`, and the C++ oracle's `-m1`/`-m2` is no longer
+random from run to run. Real Win7: 1164/1166 checks (the two are the intended
+32-bit `-b2g` refusal).
+
 ## 2.2.1 — 2026-10-12
 
 **Data-loss fixes. If you used one of these options, run `osrep -d` on the
