@@ -51,7 +51,8 @@ Each of `-m1`..`-m5` has three output-format variants, appended as a suffix:
                      Must be 0 (default) or at least 8 -- the slice hash divides
                      by NUM/8, so 1..7 used to be a division by zero (SIGFPE in
                      the C++, a panic in the port). Refused with exit 2 since 2.0.1
--aN[/M]              match-finder accelerator (-m3/-m4/-m5): N bytes of bit array
+-aN[/M]              match-finder accelerator (-m3/-m4/-m5; N and M as in C strtol,
+                     so -a010 = -a8 since 2.3.1): N bytes of bit array
                      per chunk and scan variant M (default N, at most 16); -a0
                      turns it off. Changes the archive (honoured since 2.3.0)
 -ia-, -ia+           -ia- turns off the slice filter of -m5 (and of -m4 with -c
@@ -140,7 +141,7 @@ decompress it. That is the concrete thing the v5 container buys.
 osrep --seed=12345 -m4 file.tar file.osr
 ```
 
-By default each archive gets a random per-run hash seed, so compressing the same input twice produces different bytes even though both decompress correctly. `--seed=N` (uint64) makes the seed deterministic — same seed + same input → byte-identical archive across runs. Useful for content-addressed storage or reproducible builds.
+By default each archive gets a random per-run hash seed, so compressing the same input twice produces different bytes even though both decompress correctly. `--seed=N` (uint64; since 2.3.1 read like C's `strtoull`, as in the C++: `0x` is hex and a leading `0` is octal, so `--seed=010` is 8) makes the seed deterministic — same seed + same input → byte-identical archive across runs. Useful for content-addressed storage or reproducible builds.
 
 ## Machine-parseable progress (`-bar`)
 

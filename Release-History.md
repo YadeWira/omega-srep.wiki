@@ -2,6 +2,20 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.3.1 — 2026-10-17
+
+**Data-loss fixes around the files of a run; archives byte-identical to
+2.3.0's.** One rule now: no file a run writes is a file it reads, or another
+file it writes, whatever links, aliases, `/proc/self/fd/N` paths or shell
+redirections (`osrep x - >> x`) lead to it; refused with exit 3, nothing
+touched. A failed run removes the outputs it created; an input that changes
+while it is read is refused instead of deleted by `-delete`; closed or full
+stdin/stdout/stderr never put text into an archive or drop data; `-d x` on a
+non-archive no longer destroys `x.osr`; v4 archives of inputs ending in
+"ODUP" decode again; `-i` works on v4 `-dup`, Future-LZ, I/O LZ and
+`-index=` archives. Changed: `-a` and `--seed=` read a leading `0` as octal,
+as the C++ does. Real Win7: 2086/2086 checks.
+
 ## 2.3.0 — 2026-10-15
 
 **Byte-exact with the C++ 1.0.7 again, also with the default options — and
