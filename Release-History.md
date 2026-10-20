@@ -2,6 +2,22 @@
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases
 
+## 2.4.0 — 2026-10-20
+
+**No binary behavior change: the archives are byte-identical to 2.3.1's**
+(3,300 checked: 220 real files × 15 option sets); the only difference between
+the two sets of binaries is the version line. This release records the audits
+of the last two unexplained differences against C++ 1.0.7 — both are defects
+in the C++ that the ports deliberately do not copy: `-dup` with an `-l` that
+is not a power of two drops the `ODUP` trailer and silently loses data, and
+`-m4`/`-m5` with `-l < -c` wraps the slice filter unsigned and rejects almost
+every match. It also settles the read-ahead digest slot (no observable
+effect) and the `-a9`/`-a10`/`-a12` crash in the C++, and adds the test
+infrastructure for the day the oracles leave: deterministic harness inputs,
+`tests/golden/` (39 recorded cases replayable with the Pascal alone) and a
+real-data gate for the accelerated scan. Real Win7: 144/144 byte-identical
+archives and decompression on both `.exe`.
+
 ## 2.3.1 — 2026-10-17
 
 **Data-loss fixes around the files of a run; archives byte-identical to
