@@ -1,3 +1,7 @@
+> **Legacy page — Omega SREP 3.0.0.** This page describes the previous project
+> in the `main` branch. It is kept for history and is not covered by OSREP's
+> MIT license. For the current project see [[Home]].
+
 # The `.osr` archive format
 
 Full source of truth: `docs/format-spec.md` (v1–v4) and `docs/format-spec-v5.md`

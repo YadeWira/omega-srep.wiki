@@ -1,3 +1,7 @@
+> **Legacy page — Omega SREP 3.0.0.** This page describes the previous project
+> in the `main` branch. It is kept for history and is not covered by OSREP's
+> MIT license. For the current project see [[Home]].
+
 # Omega SREP vs upstream SREP — empirical comparison
 
 Full source of truth: `docs/upstream-comparison.md` in the repo. Records a side-by-side comparison of upstream SREP 3.92 beta and Omega SREP 1.0a-beta.2 on a real workload, performed by an independent user on Windows, to confirm the fork's identity rebase didn't introduce algorithmic regressions.

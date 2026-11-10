@@ -1,3 +1,7 @@
+> **Legacy page — Omega SREP 3.0.0.** This page describes the previous project
+> in the `main` branch. It is kept for history and is not covered by OSREP's
+> MIT license. For the current project see [[Home]].
+
 # Release history
 
 Full source of truth: `CHANGELOG.md` in the repo (Keep a Changelog style). Tags follow `1.0a-beta.N`; releases: https://github.com/YadeWira/omega-srep/releases

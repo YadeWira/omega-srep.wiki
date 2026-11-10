@@ -1,3 +1,7 @@
+> **Legacy page — Omega SREP 3.0.0.** This page describes the previous project
+> in the `main` branch. It is kept for history and is not covered by OSREP's
+> MIT license. For the current project see [[Home]].
+
 # Usage
 
 `osrep`'s CLI is inherited almost unchanged from upstream SREP, plus the Omega-only `-dup`/`--seed`/`--chunk-*` additions. This page is a task-oriented walkthrough; run `osrep --help` (or just `osrep` with no arguments) for the exact synopsis baked into your build.
