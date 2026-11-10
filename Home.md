@@ -1,13 +1,16 @@
 # OSREP wiki
 
-**OSREP** is a new LZ77 compressor for `.osr` archives, built for huge
-dictionaries, deterministic output and integrity-checked files. It is written
-in Free Pascal with C/asm hot paths, licensed MIT, and its own format is
-**v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a footer that
-chains the block CRCs, and a CLI for compression, decompression, verification
-and inspection.
+**OSREP** is a new LZ77 **preprocessor** for `.osr` streams, built for huge
+dictionaries, deterministic output and integrity-checked files. It turns the
+input into a compact match/literal stream; it is **not** an entropy coder or
+an archiver, and the final compression is a separate backend (such as
+`zpaq-std`). It is also meant to be the deduplication engine for that backend.
+It is written in Free Pascal with C/asm hot paths, licensed MIT, and its own
+format is **v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a
+footer that chains the block CRCs, and a CLI for preprocessing,
+decompression, verification and inspection.
 
-**Status: phase 1b (0.0.2).** The v6 reader and the MVP `-m3` encoder are in
+**Status: phase 1b (0.0.2).** The v6 reader and the MVP `-m3` match finder are in
 `src/pascal/`; the tests cover the v6 compatibility fixtures, the encoder
 round-trip/determinism, `-hash-`, `-dup` read/restore and the new golden
 archives. Every 0.0.x release is a pre-release; 1.0.0 is the first stable.
