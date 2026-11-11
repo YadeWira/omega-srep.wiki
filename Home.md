@@ -3,32 +3,91 @@
 **OSREP** is a new LZ77 **preprocessor** for `.osr` streams, built for huge
 dictionaries, deterministic output and integrity-checked files. It turns the
 input into a compact match/literal stream; it is **not** an entropy coder or
-an archiver, and the final compression is a separate backend (such as
-`zpaq-std`). It is also meant to be the deduplication engine for that backend.
-It is written in Free Pascal with C/asm hot paths, licensed MIT, and its own
+an archiver. The final compression is a separate backend (such as
+`zpaq-std`), and OSREP is also the deduplication engine for that backend.
+
+It is written in Free Pascal with native C hot paths, licensed MIT, and its
 format is **v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a
 footer that chains the block CRCs, and a CLI for preprocessing,
 decompression, verification and inspection.
 
-**Status: phase 1b (0.0.2).** The v6 reader and the MVP `-m3` match finder are in
-`src/pascal/`; the tests cover the v6 compatibility fixtures, the encoder
-round-trip/determinism, `-hash-`, `-dup` read/restore and the new golden
-archives. Every 0.0.x release is a pre-release; 1.0.0 is the first stable.
+**Status: 0.0.9 (pre-release).** Every `0.0.x` release is a pre-release;
+`1.0.0` will be the first stable release.
 
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.9
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
 - CLI contract: [`spec/cli.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/cli.md)
-- Plan: [`docs/clean-room-plan.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/clean-room-plan.md)
-- Clean-room rules: [`CLEAN-ROOM.md`](https://github.com/YadeWira/omega-srep/blob/osrep/CLEAN-ROOM.md)
+- Benchmarks: [`docs/benchmarks.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/benchmarks.md)
+- Roadmap: [`docs/ROADMAP.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/ROADMAP.md)
 - License: MIT (`LICENSE`)
+
+## What is in 0.0.9
+
+- v6 reader/writer: CRC-32C, VHASH-128 block digest, `--verify`, `-i`.
+- Methods:
+  - `-m0` stored (no LZ, no dedup);
+  - `-m1` fixed-window CDC dedup, 8 KiB average;
+  - `-m2` order-1 CDC dedup;
+  - `-m3` greedy LZ;
+  - `-m4` lazy LZ;
+  - `-m5` lazy LZ with a deeper chain.
+- `-dup`: a CDC pre-pass with the `DUPR` meta; `-i` shows both the body size
+  and the restored size.
+- `-tN`: parallel block encoding, automatic up to 8 threads; the `.osr` is
+  byte-identical for every thread count.
+- stdin/stdout with `-`; a missing output with stdin goes to stdout.
+- Native C: CDC, match finder and CRC-32C, with `-dOSREP_NO_NATIVE` as the
+  Pascal reference and differential tests.
+
+## Platforms
+
+| platform | status |
+|---|---|
+| Linux x86_64 | built and tested |
+| Linux ARM64 | cross-built, qemu round-trip |
+| Windows x86/x64 | cross-built; wine, Windows 10 and Windows 7 SP1 |
+| macOS ARM64 | GitHub Actions `macos-latest`, native FPC + C |
+
+Linux i386 is not a goal. Windows 8 is not available in the test VMs;
+Windows 10 and 7 SP1 are the validated ones.
+
+## Quick start
+
+```sh
+osrep -m5 file.tar file.osr       # preprocess with the best ratio
+osrep -d file.osr file.tar        # restore
+osrep --verify file.osr           # check CRCs/digest without restoring
+osrep -i file.osr                 # blocks, sizes, hash ids
+
+cat file.tar | osrep -m3 - - > file.osr
+cat file.osr | osrep -d - - > file.tar
+```
+
+See [[OSREP Usage]] for the method matrix and options.
+
+## Dedup in one line
+
+`-m1` (8 KiB fixed-window CDC) plus a zpaq `-m1` backend gave 8.87 MB against
+15.29 MB of zpaq alone on a real four-snapshot corpus, and 1.73 MB against
+2.82 MB on PJA. See [[OSREP Dedup]].
+
+## Documentation
+
+- [[OSREP Usage]] — CLI, methods, stdin/stdout, exit codes.
+- [[OSREP Format]] — v6 container summary.
+- [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
+- [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
+- [[OSREP Release History]] — 0.0.1 to 0.0.9.
 
 ## Where it comes from
 
-OSREP is new code, not a continuation of a codebase. The method and the format
-have a history:
+OSREP is new code, not a continuation of a codebase. The method and the
+format have a history:
 
-- **SREP** — Bulat Ziganshin's huge-dictionary LZ77 preprocessor (2009–2014,
-  frozen at 3.93a), the origin of the method.
+- **SREP** — Bulat Ziganshin's huge-dictionary LZ77 **preprocessor**
+  (2009–2014, frozen at 3.93a). It produced a match stream for a backend
+  compressor; it was never a complete compressor by itself.
 - **Omega SREP** — the previous project (1.0–3.0.0), the Free Pascal port of
   SREP that designed the v6 container. OSREP keeps the v6 format and the
   lessons; the implementation is a clean-room rewrite. Omega SREP stays in

@@ -1,0 +1,57 @@
+# OSREP release history
+
+All releases up to 1.0.0 are **pre-releases**. `1.0.0` will be the first
+stable release. The full notes for each version are in the repository
+(`docs/release-0.0.x.md`) and on the
+[releases page](https://github.com/YadeWira/omega-srep/releases).
+
+## 0.0.9 — 2026-11-10
+
+Multiplatform checkpoint: Linux x86_64 and ARM64, Windows x86/x64, macOS
+ARM64. ARM64 cross-built and qemu round-trip; macOS built and tested in
+GitHub Actions; Windows validated on Windows 10 and Windows 7 SP1. Five
+binary assets plus `SHA256SUMS`.
+
+## 0.0.8 — 2026-11-10
+
+Windows stdin/stdout fix: `THandleStream.Create(0/1)` is not stdin/stdout on
+Win32; use `StdInputHandle`/`StdOutputHandle`. Verified on real Windows 10
+and Windows 7 SP1 (x64/x86, `-m5`, verify, stdin, `-dup`).
+
+## 0.0.7 — 2026-11-10
+
+Windows checkpoint: Linux x86_64 + Windows x86/x64. Cross-built with FPC +
+mingw and tested under wine.
+
+## 0.0.6 — 2026-11-10
+
+CLI checkpoint: stdin input (`-`), default stdout with stdin, and `-m0`
+stored. Tests for stdin/stdout, `-m0` and `-m0 -dup`.
+
+## 0.0.5 — 2026-11-10
+
+Dedup checkpoint: `-m1` default chunk average 8 KiB. Same-backend zpaq
+comparison: 8.87 MB vs 15.29 MB (zpaq-std corpus) and 1.73 MB vs 2.82 MB
+(PJA).
+
+## 0.0.4 — 2026-11-10
+
+Native checkpoint: C CDC, match finder and CRC-32C; `-dOSREP_NO_NATIVE`
+reference; hash8/hash16 for `-m4`/`-m5` with large `-l`. `--verify` from
+0.116 s to 0.029 s.
+
+## 0.0.3 — 2026-11-10
+
+Methods checkpoint: `-m1` fixed-window dedup, `-m2` order-1 CDC, `-m3`/`-m4`/
+`-m5` LZ, `-dup` writer, `-tN` parallel block encoding and the first
+benchmarks against SREP/Omega SREP.
+
+## 0.0.2 — 2026-11-10 (MVP, not a separate tag)
+
+v6 MVP: container, reader, `-m3` hash-chain encoder, `-d`, `--verify`, `-i`
+and the first v6-new goldens.
+
+## 0.0.1 — phase 0
+
+First commit of the OSREP line: v6 specification, CLI contract, v6
+read-compatibility fixtures, clean-room plan and MIT license. No binary.
