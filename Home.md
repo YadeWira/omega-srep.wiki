@@ -11,10 +11,10 @@ format is **v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a
 footer that chains the block CRCs, and a CLI for preprocessing,
 decompression, verification and inspection.
 
-**Status: 0.0.11 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.12 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.11
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.12
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
 - CLI contract: [`spec/cli.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/cli.md)
@@ -22,7 +22,7 @@ decompression, verification and inspection.
 - Roadmap: [`docs/ROADMAP.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/ROADMAP.md)
 - License: MIT (`LICENSE`)
 
-## What is in 0.0.11
+## What is in 0.0.12
 
 - v6 reader/writer: CRC-32C, VHASH-128 block digest, `--verify`, `-i`.
 - Methods:
@@ -36,6 +36,8 @@ decompression, verification and inspection.
   and the restored size.
 - `-tN`: parallel block encoding, automatic up to 8 threads; the `.osr` is
   byte-identical for every thread count.
+- `-memN`: encoder memory budget; the block size is lowered to fit and the
+  archive still does not depend on `-t`. `-mem128` gives ~82 MB RSS.
 - stdin/stdout with `-`; a missing output with stdin goes to stdout.
 - Native C: CDC, match finder and CRC-32C, with `-dOSREP_NO_NATIVE` as the
   Pascal reference and differential tests.

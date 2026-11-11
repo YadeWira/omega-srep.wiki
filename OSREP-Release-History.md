@@ -5,6 +5,14 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.12 — 2026-11-10
+
+Memory budget: `-memN` (bare MB or kb/mb/gb) lowers the block size and, if
+needed, the worker count. The block is sized for 8 workers, so `-t` still
+does not change the archive. `-mem128` on `real64.bin`: 82 MB RSS,
+38,619,776 bytes (+1.4%) in 1.40 s; `-mem192`: 160 MB, +0.7%. `-i` now
+prints `max_match`. New `tests/memory_budget.sh`, also run on macOS.
+
 ## 0.0.11 — 2026-11-10
 
 Ratio checkpoint: 32-byte hash for `-m4`/`-m5` with `-l >= 32`. At

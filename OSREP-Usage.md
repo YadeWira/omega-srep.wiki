@@ -41,6 +41,23 @@ free, so the LZ methods share the format and change only the parse.
 
 `-m0` with `-dup` becomes dedup + store.
 
+## Memory budget
+
+`-memN` caps the encoder memory. A bare number is megabytes (`-mem128`);
+`kb`/`mb`/`gb` suffixes work too (`-mem192mb`). The encoder lowers the block
+size to the largest power of two that fits and, if needed, the worker count.
+
+```sh
+osrep -m5 -mem128 big.tar big.osr   # ~82 MB RSS, +1.4% ratio
+osrep -m5 -mem192 big.tar big.osr   # ~160 MB, +0.7% ratio
+```
+
+The block is sized for the automatic maximum of 8 workers, so `-t` still does
+not change the archive. `-mem` models the LZ tables of `-m3`..`-m5`;
+`-m0`..`-m2` store the body, and `-dup`/stdin buffer the whole input, which
+`-mem` does not bound. A budget too small for one 64 KiB block is a command
+line error.
+
 ## `-dup`
 
 `-dup` is a pre-pass: it deduplicates chunks before the selected method.
@@ -65,6 +82,7 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 -cN        hash insertion stride (default 1)
 -aN[/M]    hash chain depth (default 16; M is accepted and ignored)
 -tN        encoder threads: 0 = auto (up to 8), 1..64
+-memN      memory budget: N MB, or use kb/mb/gb
 -hash-     no per-block digest
 --seed=N   deterministic VHASH seed (0 = CLI default)
 -dup       dedup pre-pass
