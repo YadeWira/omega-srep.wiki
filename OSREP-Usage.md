@@ -106,6 +106,10 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 `-tN` does not change the archive: blocks are encoded independently and
 written in order, so the `.osr` is byte-identical for every thread count.
 
+`-cN` is the hash-chain insertion stride. It is **not** the same parameter as
+SREP/Omega's `-c`, which is `L`, the dictionary chunk length; equal numeric
+values are not a like-for-like comparison.
+
 The historical options that are not implemented are rejected, not silently
 ignored.
 
