@@ -5,6 +5,14 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.10 — 2026-11-10
+
+Linux x86 (i386) added: `scripts/build_linux_x86.sh` with `ppcross386` +
+`gcc -m32`, 32-bit libc and the csu stub. `tests/linux_x86_cross.sh` covers
+version, `-m5`, verify, stdin and `-dup` natively. The C CRC object was
+renamed `osrep_crc_native.c` to stop colliding with the Pascal `osrep_crc.o`
+in 32-bit links. Six assets.
+
 ## 0.0.9 — 2026-11-10
 
 Multiplatform checkpoint: Linux x86_64 and ARM64, Windows x86/x64, macOS

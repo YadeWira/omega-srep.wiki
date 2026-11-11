@@ -48,6 +48,17 @@ builds both and runs `--version`, `-m5`, `--verify`, decode and stdin under
 wine. The 0.0.8 binaries were also verified on real Windows 10 and Windows 7
 SP1 (x64/x86, `-dup`, stdin).
 
+## Linux x86 (i386)
+
+```sh
+bash scripts/build_linux_x86.sh build/linux-x86
+bash tests/linux_x86_cross.sh
+```
+
+The cross uses `ppcross386`, `gcc -m32`, the 32-bit libc in `/usr/lib32` and
+the `__libc_csu_init/fini` stub. The test runs the i386 binary natively on the
+x86_64 host: version, `-m5`, verify, decode, stdin and `-dup`.
+
 ## Linux ARM64
 
 ```sh
@@ -78,8 +89,9 @@ both variants and compare the `.osr` byte for byte.
 | platform | how | tested |
 |---|---|---|
 | Linux x86_64 | native | yes |
+| Linux x86 | cross + native 32-bit | yes |
 | Linux ARM64 | cross + qemu | yes |
 | Windows x86/x64 | FPC + mingw | wine, Win10, Win7 SP1 |
 | macOS ARM64 | GitHub Actions | yes |
 
-Linux i386 is not a goal.
+
