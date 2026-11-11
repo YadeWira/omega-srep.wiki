@@ -11,10 +11,10 @@ format is **v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a
 footer that chains the block CRCs, and a CLI for preprocessing,
 decompression, verification and inspection.
 
-**Status: 0.0.10 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.11 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.10
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.11
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
 - CLI contract: [`spec/cli.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/cli.md)
@@ -22,7 +22,7 @@ decompression, verification and inspection.
 - Roadmap: [`docs/ROADMAP.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/ROADMAP.md)
 - License: MIT (`LICENSE`)
 
-## What is in 0.0.10
+## What is in 0.0.11
 
 - v6 reader/writer: CRC-32C, VHASH-128 block digest, `--verify`, `-i`.
 - Methods:
@@ -31,7 +31,7 @@ decompression, verification and inspection.
   - `-m2` order-1 CDC dedup;
   - `-m3` greedy LZ;
   - `-m4` lazy LZ;
-  - `-m5` lazy LZ with a deeper chain.
+  - `-m5` lazy LZ with a deeper chain (32-byte hash for `-l >= 32`).
 - `-dup`: a CDC pre-pass with the `DUPR` meta; `-i` shows both the body size
   and the restored size.
 - `-tN`: parallel block encoding, automatic up to 8 threads; the `.osr` is

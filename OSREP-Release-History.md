@@ -5,6 +5,13 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.11 — 2026-11-10
+
+Ratio checkpoint: 32-byte hash for `-m4`/`-m5` with `-l >= 32`. At
+`-l64 -c8 -a32`, 49,811,892 bytes vs Omega `-m4` 49,814,847 (ratio win,
+~1.1 s vs 0.64 s); at `-c64`, Omega still wins ratio/time. AVX2 was tested
+and discarded; the zpaq fragmenter coordination is external.
+
 ## 0.0.10 — 2026-11-10
 
 Linux x86 (i386) added: `scripts/build_linux_x86.sh` with `ppcross386` +
