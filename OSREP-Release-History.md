@@ -5,6 +5,14 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.14 — 2026-11-10
+
+Streaming Future-LZ decoder for archives with cross-block matches: output in
+position order, pending matches by destination and a sliding window
+(5 MB/0.09 s on a synthetic 64 MiB chain vs 74 MB/0.41 s). `-dup` bodies
+above 32 MiB restore from a temporary file; 42 MB/1.16 s instead of 106 MB.
+The old global decoder was removed; `--verify` keeps its validation pass.
+
 ## 0.0.13 — 2026-11-10
 
 Block-wise decoder: a first pass checks that every match stays inside its

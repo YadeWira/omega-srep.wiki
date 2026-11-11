@@ -45,11 +45,13 @@ free, so the LZ methods share the format and change only the parse.
 
 `-d` decodes block by block when every match stays inside its block, which is
 what OSREP writes. On the 64 MiB benchmark that is ~42 MB of RSS and 1.1 s,
-instead of 210 MB. Archives with cross-block matches (legacy Omega SREP) use
-the global Future-LZ path.
+instead of 210 MB. Archives with cross-block matches use a windowed Future-LZ
+streaming decoder (5 MB on a synthetic 64 MiB chain).
 
-`-dup` archives restore in streaming: the unique chunks are referenced inside
-the decoded body, so it is ~106 MB on the same benchmark instead of 3.2 GB.
+`-dup` archives restore from the decoded body: unique chunks are referenced by
+offset, and a body above 32 MiB goes to a temporary file. That is ~42 MB on
+the same benchmark instead of 3.2 GB; the temporary file is deleted when the
+restore finishes.
 
 ## Memory budget
 
