@@ -5,6 +5,15 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.13 — 2026-11-10
+
+Block-wise decoder: a first pass checks that every match stays inside its
+block, then each block is decoded in its own buffer. Legacy archives with
+cross-block matches keep the global path. `real64.bin` `-d`: 210 MB/1.45 s
+to 42 MB/1.09 s. `-dup` restore rewritten to reference unique chunks by
+offset and stream the output: 3.2 GB/11.9 s to 106 MB/1.3 s. New
+`tests/decode_blockwise.sh`.
+
 ## 0.0.12 — 2026-11-10
 
 Memory budget: `-memN` (bare MB or kb/mb/gb) lowers the block size and, if
