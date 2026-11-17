@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.1 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.2 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 1, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -22,6 +22,7 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -a<n>      keep literals aligned to n, default 4 (1 for text)
   -s<n>      anchor density 1..64, default 4
   -D<size>   leave matches nearer than this to the backend, default 0
+  -t<n>      encoder threads, default 1 (the output is the same with any n)
   -M<size>   decode: refuse streams that need more memory
   -q         quiet
 ```
@@ -36,7 +37,9 @@ Zlib style, no callbacks, no global mutable state (one state per thread):
 `OrepParamsDefault`, `OrepEncInit` / `OrepEncRun(..., OREP_RUN | OREP_FLUSH |
 OREP_FINISH)` / `OrepEncEnd`, `OrepDecInit(MemLimit)` / `OrepDecRun` /
 `OrepDecEnd`, `OrepEncodeBuf` / `OrepDecodeBuf`, and `OrepEncMemory` /
-`OrepDecMemory` for a memory limiter. The release's `orep-unit-<ver>.tar.gz`
+`OrepDecMemory` for a memory limiter. `P.Threads` (0/1 = the caller's thread
+only) adds a coordinator and workers; the encoder state must not move while
+they run, and on Unix the program needs `cthreads`. The release's `orep-unit-<ver>.tar.gz`
 has the unit, the C source and the core object for each Linux/Windows target.
 
 ## Results (0.0.1)
@@ -45,10 +48,18 @@ Behind PArc's `-m4` lzma (`lzma:96m:normal:16:mc8:lc4`), OREP `-w96m` with
 its defaults against REP `-mrep:96m`: zpaqstd-history −1.31%, versions
 −0.85%, silesia −0.80%, enwik8 −0.25%, pja −0.13%, game assets −0.05%,
 tilin −0.03%. Behind `lzma:64m:max` against REP 512m, `-l512 -a4 -s16` wins
-or ties. One thread for now; REP is faster in wall time on several cores.
+or ties.
+
+With 4 threads (0.0.2) OREP is faster than REP in wall time on PArc's
+corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
+(`rep:96m:256:c256`); whole TILIN.tar `-l512` 2.33 s vs 2.54 s. After the
+`-m4` lzma, TILIN.tar is −0.26% (`-l512`) to −0.50% (`-l64`) against REP.
 
 ## Release history
 
+- **orep-v0.0.2 — 2026-11-17.** Encoder threads (`P.Threads`, `-t`), the
+  same stream with any number; faster single thread; validated on Windows 10
+  (x64/x86) with 1 and 4 threads.
 - **orep-v0.0.1 — 2026-11-17.** First release: streaming encoder and bounded
   decoder, format v1 (draft), literal alignment for the backend, binaries for
   Linux x86_64/x86/arm64, Windows x64/x86 and macOS arm64, and the Pascal unit
