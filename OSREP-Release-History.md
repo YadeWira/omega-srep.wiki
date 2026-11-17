@@ -5,6 +5,18 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.15 — 2026-11-16
+
+Long-range method `-m6`, now the CLI default, and format v7, frozen: the
+match table goes first (destination order, varint columns) and blocks carry
+only literals. Against SREP 3.93a, REP and Omega SREP 3.0.0 with a backend:
+11 wins, 17 ties (< 0.1 %), 0 losses (0.0.14: 6 / 8 / 14); without a
+backend, `-m6 -l32 --align=1` wins all 7 corpora (−3.4 to −13.8 %). The
+encoder reads its input by position (39–106 MB RSS at `-l512`); the decoder
+keeps only the 4 KiB pages later matches copy from and reads the table with
+column cursors (12–62 MB). Six pinned v7 fixtures, a structure-aware v7
+fuzzer, and the library reads v7.
+
 ## 0.0.14 — 2026-11-10
 
 Streaming Future-LZ decoder for archives with cross-block matches: output in

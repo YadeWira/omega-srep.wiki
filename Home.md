@@ -7,25 +7,35 @@ an archiver. The final compression is a separate backend (such as
 `zpaq-std`), and OSREP is also the deduplication engine for that backend.
 
 It is written in Free Pascal with native C hot paths, licensed MIT, and its
-format is **v6** (`OSR6`): blocks with CRC-32C and a VHASH-128 digest, a
-footer that chains the block CRCs, and a CLI for preprocessing,
-decompression, verification and inspection.
+formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
+(`OSR6`, `-m0`..`-m5`): blocks with CRC-32C and a VHASH-128 digest, a footer
+that chains the block CRCs, and a CLI for preprocessing, decompression,
+verification and inspection.
 
-**Status: 0.0.14 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.15 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.14
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.15
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
-- Specification: [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
+- Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
+  [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
+- Scoreboard against SREP, REP and Omega: [`docs/scoreboard.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/scoreboard.md)
 - CLI contract: [`spec/cli.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/cli.md)
 - Benchmarks: [`docs/benchmarks.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/benchmarks.md)
 - Roadmap: [`docs/ROADMAP.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/ROADMAP.md)
 - License: MIT (`LICENSE`)
 
-## What is in 0.0.14
+## What is in 0.0.15
 
+- **`-m6`, long range (default):** one global index finds repeats at any
+  distance in the whole input and writes format **v7**, frozen in 0.0.15
+  (match table first, literal-only blocks). With a backend behind it
+  (xz, zstd, zpaq `-m1`/`-m5`) it wins 11 and ties 17 of 28 cells against
+  SREP 3.93a, REP and Omega SREP 3.0.0, with no losses; without a backend,
+  `-m6 -l32 --align=1` beats SREP `-m5f -l32` by 3.4–13.8 % on all 7
+  corpora. Decoder: 12–62 MB RSS (`-l512`).
 - v6 reader/writer: CRC-32C, VHASH-128 block digest, `--verify`, `-i`.
-- Methods:
+- Block methods (v6):
   - `-m0` stored (no LZ, no dedup);
   - `-m1` fixed-window CDC dedup, 8 KiB average;
   - `-m2` order-1 CDC dedup;
@@ -62,12 +72,13 @@ validated ones.
 ## Quick start
 
 ```sh
-osrep -m5 file.tar file.osr       # preprocess with the best ratio
+osrep file.tar file.osr           # -m6: long range, for a backend behind
+osrep -l32 --align=1 a.tar a.osr  # -m6 tuned for no backend
 osrep -d file.osr file.tar        # restore
 osrep --verify file.osr           # check CRCs/digest without restoring
 osrep -i file.osr                 # blocks, sizes, hash ids
 
-cat file.tar | osrep -m3 - - > file.osr
+cat file.tar | osrep - - > file.osr
 cat file.osr | osrep -d - - > file.tar
 ```
 
@@ -82,10 +93,10 @@ See [[OSREP Usage]] for the method matrix and options.
 ## Documentation
 
 - [[OSREP Usage]] — CLI, methods, stdin/stdout, exit codes.
-- [[OSREP Format]] — v6 container summary.
+- [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.9.
+- [[OSREP Release History]] — 0.0.1 to 0.0.15.
 
 ## Where it comes from
 

@@ -1,13 +1,13 @@
 # OSREP usage
 
-`osrep` is the CLI of the v6 preprocessor. It writes a `.osr` stream; it does
+`osrep` is the CLI of the OSREP preprocessor. It writes a `.osr` stream; it does
 not add an entropy coder. The final compression is a backend such as
 `zpaq-std`.
 
 ## Basic operations
 
 ```sh
-osrep -m5 input.file input.osr     # preprocess
+osrep input.file input.osr         # preprocess (-m6, format v7)
 osrep -d input.osr input.file      # restore
 osrep --verify input.osr           # CRCs + per-block digest, no restore
 osrep -i input.osr                 # blocks, sizes, hash ids
@@ -18,7 +18,7 @@ osrep --version
 is given, the output is stdout too.
 
 ```sh
-cat input.file | osrep -m3 - - > input.osr
+cat input.file | osrep - - > input.osr
 cat input.osr | osrep -d - - > input.file
 cat input.osr | osrep --verify -
 cat input.osr | osrep -i -
@@ -28,6 +28,7 @@ cat input.osr | osrep -i -
 
 | flag | what it does | body |
 |---|---|---|
+| `-m6` | **default**: long range, one global index over the whole input (format v7) | match table + literals |
 | `-m0` | stored v6 stream | literals only, no LZ, no dedup |
 | `-m1` | fixed-window CDC dedup (48-byte rolling hash, 8 KiB average) | unique chunks, stored |
 | `-m2` | order-1 CDC dedup (4 KiB min, ~64 KiB average, 520 KiB max) | unique chunks, stored |
@@ -39,7 +40,32 @@ cat input.osr | osrep -i -
 the unique body. `-m3`..`-m5` write the LZ stream. The v6 match stream is
 free, so the LZ methods share the format and change only the parse.
 
-`-m0` with `-dup` becomes dedup + store.
+`-m0` with `-dup` becomes dedup + store. `-dup` without `-m` uses `-m3`;
+`-m6` does not combine with `-dup`.
+
+## `-m6` (long range)
+
+`-m6` indexes the input every `-l/2` bytes and finds repeats at any
+distance, not only inside 8 MiB blocks. It writes format v7. Its defaults
+are for a backend behind it:
+
+```sh
+osrep big.tar big.osr                      # -l512 --align=16: xz, zstd, zpaq -m5
+osrep -l64 --align=1 big.tar big.osr       # zpaq -m1 (plain LZ77 backend)
+osrep -l32 --align=1 big.tar big.osr       # no backend
+```
+
+- `-lN`: minimum match length (default 512 with `-m6`).
+- `--align=N`: match lengths are multiples of N (default 16), so the bytes
+  after a removed match keep their position modulo 16, which xz/LZMA and
+  zpaq `-m5` model.
+- `-cN`: index stride (default `-l/2`).
+
+The encoder reads the input by position, so it must be re-readable; stdin
+is copied into memory first. RSS is 39–106 MB at `-l512`; with `-l32` the
+index takes up to ~1 GB per GB of input. The decoder keeps only the pages
+that later matches still copy from: 12–62 MB at `-l512`, 25–70 MB at
+`-l32 --align=1` on the scoreboard corpora.
 
 ## Decode memory
 
@@ -90,7 +116,8 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 
 ```
 -bN        block size (default 8 MiB)
--lN        minimum match length (default 4)
+-lN        minimum match length (default 512 with -m6, 4 with -m0..-m5)
+--align=N  -m6: match lengths are multiples of N (default 16)
 -cN        hash insertion stride (default 1)
 -aN[/M]    hash chain depth (default 16; M is accepted and ignored)
 -tN        encoder threads: 0 = auto (up to 8), 1..64
@@ -119,9 +146,11 @@ ignored.
 - `2` command line error.
 - `3` input/output error.
 - `4` bad data (damaged archive, failed `--verify`).
+- `6` the output would exceed the allowed maximum.
 
 ## Integrity
 
-v6 has a CRC-32C per header/footer/block and a VHASH-128 digest per block
+v6 and v7 have a CRC-32C per header/footer/block (v7 also over its match
+table) and a VHASH-128 digest per block
 (unless `-hash-`). `--verify` checks the container and the meta without
 restoring; `-d` also verifies the block digest over the reconstructed output.
