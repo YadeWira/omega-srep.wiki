@@ -25,6 +25,13 @@ verification and inspection.
 - Roadmap: [`docs/ROADMAP.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/ROADMAP.md)
 - License: MIT (`LICENSE`)
 
+## OREP
+
+The repository also hosts **[OREP](OREP)**, a streaming long-range dedup
+written as an MIT replacement for REP (for PArc), with its own release line:
+latest **orep-v0.0.1** (pre-release),
+https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.1
+
 ## What is in 0.0.15
 
 - **`-m6`, long range (default):** one global index finds repeats at any
