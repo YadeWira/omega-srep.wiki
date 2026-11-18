@@ -5,8 +5,8 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.2 (pre-release)
-- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 1, draft)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.3 (pre-release)
+- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 2, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
 
@@ -19,9 +19,10 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -w<size>   window (max distance), default 512m; k/m/g suffixes
   -l<n>      shortest match, >= 16, default 64 (32 for text)
   -b<size>   block size, 64k..64m, default 4m
-  -a<n>      keep literals aligned to n, default 4 (1 for text)
+  -a<n>      keep literals aligned to n; default 0 = per block (1 text, 4 binary)
   -s<n>      anchor density 1..64, default 4
   -D<size>   leave matches nearer than this to the backend, default 0
+  -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
   -t<n>      encoder threads, default 1 (the output is the same with any n)
   -M<size>   decode: refuse streams that need more memory
   -q         quiet
@@ -57,6 +58,10 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.3 — 2026-11-18.** Up to four candidates per anchor (`-c`),
+  alignment chosen per block (`-a0`, format version 2), `OrepEncReset`, an
+  API test. Behind PArc's `-m4` lzma, the defaults beat REP by −0.08% to
+  −2.12% on seven corpora, `-l32` by up to −3.16%.
 - **orep-v0.0.2 — 2026-11-17.** Encoder threads (`P.Threads`, `-t`), the
   same stream with any number; faster single thread; validated on Windows 10
   (x64/x86) with 1 and 4 threads.

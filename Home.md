@@ -29,8 +29,8 @@ verification and inspection.
 
 The repository also hosts **[OREP](OREP)**, a streaming long-range dedup
 written as an MIT replacement for REP (for PArc), with its own release line:
-latest **orep-v0.0.2** (pre-release),
-https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.2
+latest **orep-v0.0.3** (pre-release),
+https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.3
 
 ## What is in 0.0.15
 
