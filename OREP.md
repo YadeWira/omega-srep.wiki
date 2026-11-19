@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.5 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.6 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 3, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -24,6 +24,7 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -D<size>   leave matches nearer than this to the backend, default 0
   -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
   -t<n>      encoder threads, default 1 (the output is the same with any n)
+  -y<us>     with -t: how long an idle thread spins before it sleeps, default 2000
   -M<size>   decode: refuse streams that need more memory
   -q         quiet
 ```
@@ -42,7 +43,13 @@ OREP_FINISH)` / `OrepEncEnd`, `OrepDecInit(MemLimit)` / `OrepDecRun` /
 only) adds a coordinator and workers; the encoder state must not move while
 they run, and on Unix the program needs `cthreads`. `P.OnWorkerBusy` /
 `P.OnWorkerIdle` (with `P.HookCtx`) let a program with a global thread
-budget take and give back a token per OREP thread. The release's `orep-unit-<ver>.tar.gz`
+budget take and give back a token per OREP thread;
+`P.OnCallerWaitBegin` / `End` let the caller's thread give its token back
+while it waits for the search, `P.OnWorkerTryBusy` (non-blocking) makes OREP
+never wait for a token (with a full budget it works like one thread), and
+`P.SpinUs` sets how long idle threads spin (0.0.6). If the caller holds a
+token and the budget can run out, set the caller hooks or `OnWorkerTryBusy`.
+The release's `orep-unit-<ver>.tar.gz`
 has the unit, the C source and the core object for each Linux/Windows target.
 
 ## Results (0.0.1)
@@ -60,6 +67,12 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.6 — 2026-11-18.** For a full thread budget (PArc):
+  `SpinUs` (CLI `-y`), caller wait hooks, non-blocking `OnWorkerTryBusy`;
+  with 4 encoders sharing 4 tokens, 4 threads now take the same time as
+  inline (were 2.3× slower), and use free tokens when there are some.
+  Fix: `OrepEncEnd` waits for a search in flight before freeing. Same
+  format and bytes as 0.0.5.
 - **orep-v0.0.5 — 2026-11-18.** Thread budget hooks (`OnWorkerBusy`,
   `OnWorkerIdle`), asked by PArc; the unit package includes the docs. Same
   format (version 3) and bytes as 0.0.4.
