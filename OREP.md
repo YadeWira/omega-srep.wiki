@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.7 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.8 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 3, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -69,6 +69,12 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.8 — 2026-11-19.** The select stage verifies only the anchors
+  it looks at; anchors inside a match already chosen (most of them in
+  redundant data) are never verified. With one thread (also what runs
+  inline when the thread budget is full), on TILIN.tar: `-l256 -c1`
+  5.15 → 4.21 s, `-l256` 5.80 → 4.44 s, `-l64` 16.8 → 8.9 s; with 4
+  threads, 9–19% less CPU. Same format and bytes as 0.0.7.
 - **orep-v0.0.7 — 2026-11-18.** The encoder's search is a pipeline of
   segments without barriers (the probe on the thread driving the search):
   with 4 threads, 25–32% less wall time and 24–30% less CPU
