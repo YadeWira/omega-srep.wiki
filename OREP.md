@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.6 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.7 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 3, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -47,7 +47,9 @@ budget take and give back a token per OREP thread;
 `P.OnCallerWaitBegin` / `End` let the caller's thread give its token back
 while it waits for the search, `P.OnWorkerTryBusy` (non-blocking) makes OREP
 never wait for a token (with a full budget it works like one thread), and
-`P.SpinUs` sets how long idle threads spin (0.0.6). If the caller holds a
+`P.SpinUs` sets how long idle threads spin (0.0.6). The decoder can hand
+out its checked output without a copy (`OrepDecPeek` / `OrepDecSkip`) and
+keep its memory between streams (`OrepDecReset`) (0.0.7). If the caller holds a
 token and the budget can run out, set the caller hooks or `OnWorkerTryBusy`.
 The release's `orep-unit-<ver>.tar.gz`
 has the unit, the C source and the core object for each Linux/Windows target.
@@ -67,6 +69,12 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.7 — 2026-11-18.** The encoder's search is a pipeline of
+  segments without barriers (the probe on the thread driving the search):
+  with 4 threads, 25–32% less wall time and 24–30% less CPU
+  (`-l256 -c1`: 0.86 → 0.64 s). CRC-32C runs 3 streams at once.
+  `OrepDecPeek`/`OrepDecSkip` and `OrepDecReset` (decoding in memory:
+  −40% with both). Same format and bytes as 0.0.6.
 - **orep-v0.0.6 — 2026-11-18.** For a full thread budget (PArc):
   `SpinUs` (CLI `-y`), caller wait hooks, non-blocking `OnWorkerTryBusy`;
   with 4 encoders sharing 4 tokens, 4 threads now take the same time as
