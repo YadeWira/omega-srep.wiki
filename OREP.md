@@ -70,7 +70,7 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 - **orep-v0.0.6 — 2026-11-18.** For a full thread budget (PArc):
   `SpinUs` (CLI `-y`), caller wait hooks, non-blocking `OnWorkerTryBusy`;
   with 4 encoders sharing 4 tokens, 4 threads now take the same time as
-  inline (were 2.3× slower), and use free tokens when there are some.
+  inline (2.3× slower with 0.0.5's spin), and use free tokens if any.
   Fix: `OrepEncEnd` waits for a search in flight before freeing. Same
   format and bytes as 0.0.5.
 - **orep-v0.0.5 — 2026-11-18.** Thread budget hooks (`OnWorkerBusy`,
