@@ -36,14 +36,15 @@ verification and inspection.
 **[OREP](OREP)** is a one-pass streaming long-range dedup written for PArc
 as a clean-room MIT replacement for FreeArc's REP, with its own stream
 format (version 3, still a draft) and release line: latest
-**orep-v0.0.8** (pre-release, 2026-11-19),
-https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.8
+**orep-v0.0.9** (pre-release, 2026-11-20),
+https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.9
 
-PArc uses it as its long-range stage (on a branch). In PArc's measurements
-with 0.0.8 (12 inputs, `-m1`…`-m9`, 1 and 4 threads) the output is smaller
-than with REP at every level except `-m1` with one thread (+0.003 %), total
-compression time is within −4 % to +2 %, and the decoder stage alone ties
-REP. Details on the [OREP](OREP) page.
+PArc uses it as its long-range stage (on a branch). Inside PArc with 0.0.9
+(11 inputs, `-m1`…`-m9`, 1 and 4 threads) the total of every level is
+smaller than with REP, only 13 of 198 cases are larger (all by under
+0.05 %), compression time ties or wins (TILIN.tar `-m1` with 4 threads:
+5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
+Details on the [OREP](OREP) page.
 
 ## What is in 0.0.15
 

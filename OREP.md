@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.8 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.9 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 3, draft)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -23,6 +23,7 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -s<n>      anchor density 1..64, default 4
   -D<size>   leave matches nearer than this to the backend, default 0
   -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
+  -r<n>      leave matches over a run of one byte shorter than n to the backend, default 0
   -t<n>      encoder threads, default 1 (the output is the same with any n)
   -y<us>     with -t: how long an idle thread spins before it sleeps, default 2000
   -M<size>   decode: refuse streams that need more memory
@@ -31,7 +32,8 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
 
 Suggested settings by backend: `-l64 -a4` in front of a normal-mode lzma
 (text: `-l32 -a1`); `-l512 -a4 -s16` in front of `lzma:max` with a dictionary
-smaller than the window; `-l256` for fast presets.
+smaller than the window; `-l256 -c2 -r512` (or `-l256 -r512`) in front of
+a fast LZ such as tor, as in PArc's `-m1`/`-m2`.
 
 ## Pascal API
 
@@ -69,6 +71,17 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.9 — 2026-11-20.** A faster single thread with the same bytes:
+  a bitmask anchor pass (x86_64), a fast path in the probe, and select
+  walks only the anchors listed by the probe. CPU on tilin_512m `-w96m`:
+  `-l256 -c1` 1.17 → 0.94 s, `-l512` 1.02 → 0.81 s. More matches: forced
+  anchors try the period of their gram (runs and short periods); new
+  `P.RunKeep` / `-r` leaves short single-byte runs to a fast backend.
+  The anchor table is sized exactly (not to a power of two). In PArc's
+  matrix (198 cases) only 13 are larger than REP's, all under 0.05%, and
+  every level's total is smaller; TILIN.tar `-m1` with 4 threads now ties
+  REP in time (5.71 s) with less CPU. Same format version (3); the bytes
+  change.
 - **orep-v0.0.8 — 2026-11-19.** The select stage verifies only the anchors
   it looks at; anchors inside a match already chosen (most of them in
   redundant data) are never verified. With one thread (also what runs
