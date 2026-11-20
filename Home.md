@@ -1,4 +1,10 @@
-# OSREP wiki
+# OSREP and OREP wiki
+
+This repository hosts two MIT-licensed products with separate release lines:
+**OSREP** (tags `vX.Y.Z`, this page) and **[OREP](OREP)** (tags
+`orep-vX.Y.Z`), a streaming long-range dedup for the PArc archiver.
+
+## OSREP
 
 **OSREP** is a new LZ77 **preprocessor** for `.osr` streams, built for huge
 dictionaries, deterministic output and integrity-checked files. It turns the
@@ -27,10 +33,17 @@ verification and inspection.
 
 ## OREP
 
-The repository also hosts **[OREP](OREP)**, a streaming long-range dedup
-written as an MIT replacement for REP (for PArc), with its own release line:
-latest **orep-v0.0.8** (pre-release),
+**[OREP](OREP)** is a one-pass streaming long-range dedup written for PArc
+as a clean-room MIT replacement for FreeArc's REP, with its own stream
+format (version 3, still a draft) and release line: latest
+**orep-v0.0.8** (pre-release, 2026-11-19),
 https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.8
+
+PArc uses it as its long-range stage (on a branch). In PArc's measurements
+with 0.0.8 (12 inputs, `-m1`…`-m9`, 1 and 4 threads) the output is smaller
+than with REP at every level except `-m1` with one thread (+0.003 %), total
+compression time is within −4 % to +2 %, and the decoder stage alone ties
+REP. Details on the [OREP](OREP) page.
 
 ## What is in 0.0.15
 
