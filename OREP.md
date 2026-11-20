@@ -5,8 +5,8 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.9 (pre-release)
-- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 3, draft)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.10 (pre-release)
+- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, a candidate for freezing)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
 
@@ -19,7 +19,7 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -w<size>   window (max distance), default 512m; k/m/g suffixes
   -l<n>      shortest match, >= 16, default 64 (32 for text)
   -b<size>   block size, a power of two 64k..64m, default 4m
-  -a<n>      keep literals aligned to n; default 0 = per block (1 text, 4 binary)
+  -a<n>      keep literals aligned to n (at most -l); default 0 = per block (1 text, 4 binary)
   -s<n>      anchor density 1..64, default 4
   -D<size>   leave matches nearer than this to the backend, default 0
   -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
@@ -71,6 +71,23 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.10 — 2026-11-20.** Stream format 4: a flags varint in the
+  header (0 for now; an unknown flag is rejected as an unsupported
+  version). Version 3 streams are no longer read. Same matches and literals
+  as 0.0.9. The spec now fixes the varint limits, the order of the header
+  checks and what follows the end. Tested before the freeze:
+  - over 4 GiB, past 2^33, on x86_64 and i386;
+  - powerpc64 big-endian under qemu;
+  - about 11 million streaming/API edge checks;
+  - over 80,000 CRC-valid structural fuzz cases against a decoder written
+    only from the spec.
+
+  Fixes:
+  - a heap overflow in `OrepDecReset` after a rejected header;
+  - the C core on big-endian;
+  - 32-bit buffer doubling past 2 GiB;
+  - the block alignment and varint limits;
+  - windows under 16 bytes.
 - **orep-v0.0.9 — 2026-11-20.** A faster single thread with the same bytes:
   a bitmask anchor pass (x86_64), a fast path in the probe, and select
   walks only the anchors listed by the probe. CPU on tilin_512m `-w96m`:
