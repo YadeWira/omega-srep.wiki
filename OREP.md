@@ -6,7 +6,7 @@ replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
 - Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.10 (pre-release)
-- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, a candidate for freezing)
+- Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, **frozen on 2026-11-21**; pinned by `tests/fixtures/orep4/`)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
 
@@ -71,6 +71,12 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **Format 4 frozen — 2026-11-21.** No code change (still 0.0.10). Before
+  the freeze, PArc's build (0.0.10 vendored unchanged) was cross-tested:
+  42 orep-only archives (3 inputs, 7 parameter sets, 1 and 4 threads); every
+  stream decodes with the native and reference builds and the spec oracle,
+  and is byte-identical to the CLI's. `tests/orep.sh` now decodes 11 pinned
+  format 4 streams, one with every varint overlong.
 - **orep-v0.0.10 — 2026-11-20.** Stream format 4: a flags varint in the
   header (0 for now; an unknown flag is rejected as an unsupported
   version). Version 3 streams are no longer read. Same matches and literals

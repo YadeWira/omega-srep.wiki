@@ -35,7 +35,7 @@ verification and inspection.
 
 **[OREP](OREP)** is a one-pass streaming long-range dedup written for PArc
 as a clean-room MIT replacement for FreeArc's REP, with its own stream
-format (version 4, a candidate for freezing) and release line: latest
+format (version 4, **frozen on 2026-11-21**) and release line: latest
 **orep-v0.0.10** (pre-release, 2026-11-20),
 https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.10
 
@@ -44,7 +44,8 @@ the freeze: over 4 GiB (64 and 32 bits), a big-endian CPU, streaming edge
 cases and CRC-valid structural fuzzing against a decoder written from the
 spec. It fixes a decoder reset bug and the C core on big-endian.
 
-PArc uses it as its long-range stage (on a branch). Inside PArc with 0.0.9 (0.0.10 finds the same matches)
+PArc uses it as its long-range stage. Format 4 was frozen after a cross
+test against PArc's build (42 archives, byte-identical streams). Inside PArc with 0.0.9 (0.0.10 finds the same matches)
 (11 inputs, `-m1`…`-m9`, 1 and 4 threads) the total of every level is
 smaller than with REP, only 13 of 198 cases are larger (all by under
 0.05 %), compression time ties or wins (TILIN.tar `-m1` with 4 threads:
