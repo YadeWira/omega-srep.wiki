@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.10 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.11 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, **frozen on 2026-11-21**; pinned by `tests/fixtures/orep4/`)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -71,6 +71,13 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.11 — 2026-11-25.** CLI only (issue #2): FreeArc 0.67 starts
+  `<stdin> <stdout>` external compressors on Windows with an invalid stderr,
+  and the CLI's summary line on stderr raised a runtime error after a good
+  encode or decode, so FreeArc reported "general (de)compression error".
+  A failed write to stderr is now ignored. Format, unit and core unchanged;
+  with 0.0.10, `-q` avoids it. Checked with FreeArc 0.67.1 on Windows 10
+  (x64 and x86).
 - **Format 4 frozen — 2026-11-21.** No code change (still 0.0.10). Before
   the freeze, PArc's build (0.0.10 vendored unchanged) was cross-tested:
   42 orep-only archives (3 inputs, 7 parameter sets, 1 and 4 threads); every
