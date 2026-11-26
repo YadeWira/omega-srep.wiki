@@ -5,6 +5,18 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.16 — 2026-11-26
+
+Embeddable `-m6` API, `src/pascal/osrep_m6.pas`: v7 memory to memory, the
+encoder into the caller's buffer (`OsrepM6Bound`), the decoder in place
+(match sources copied from the output itself, ~1 MiB besides it), memory
+estimates, return codes, no global state, no threads of its own, 64-bit
+sizes. `osrep-unit-0.0.16.tar.gz` packages it for vendoring (PArc). Same
+bytes as `osrep -m6`; the CLI's output is unchanged from 0.0.15. Tests:
+150,108 built-in checks (native and reference), API == CLI both ways, the
+in-place decoder against `-d` in the v7 fuzzer, and 6.5 GiB through mapped
+files.
+
 ## 0.0.15 — 2026-11-16
 
 Long-range method `-m6`, now the CLI default, and format v7, frozen: the
