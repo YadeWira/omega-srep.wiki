@@ -5,6 +5,15 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.17 — 2026-11-26
+
+Stdin over 32 MiB goes to a temporary file (`--temp=DIR`, default the
+system's) instead of memory, deleted on exit, after errors and by the OS if
+the process dies (unlinked at once on Unix, `FILE_FLAG_DELETE_ON_CLOSE` on
+Windows). 96 MiB through pipes: ~59 MB RSS for encode, decode and
+`--verify`. No overflow traps under `-Co` in SplitMix64, VHASH and AES.
+Output bytes unchanged.
+
 ## 0.0.16 — 2026-11-26
 
 Embeddable `-m6` API, `src/pascal/osrep_m6.pas`: v7 memory to memory, the

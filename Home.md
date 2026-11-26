@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.16 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.17 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.16
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.17
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -52,6 +52,16 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 0.05 %), compression time ties or wins (TILIN.tar `-m1` with 4 threads:
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
+
+## What is in 0.0.17
+
+- **Stdin in a temporary file:** stdin over 32 MiB is copied to a temporary
+  file instead of memory (encode and decode need a seekable input), in
+  `--temp=DIR` or the system's temporary directory; it is deleted on exit
+  and by the system if the process dies. A multi-GB `.osr` piped to
+  `osrep -d - -` now takes ~60 MB of RAM, also on 32-bit Windows.
+- Builds with `-Co` (overflow checks) work: the hashing code wraps on
+  purpose and says so.
 
 ## What is in 0.0.16
 
@@ -133,7 +143,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.16.
+- [[OSREP Release History]] — 0.0.1 to 0.0.17.
 
 ## Where it comes from
 
