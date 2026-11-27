@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.17 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.18 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.17
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.18
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -52,6 +52,16 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 0.05 %), compression time ties or wins (TILIN.tar `-m1` with 4 threads:
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
+
+## What is in 0.0.18
+
+- **Faster `-m6` encoding:** 2-4.5 times faster, with the same output byte
+  for byte. The long-range finder hashes the input by pieces on `-t`
+  threads (default: as many as the CPUs, up to 8), then picks the matches
+  in order on one thread; the archive does not depend on `-t`. ytool's
+  1 GB case: 19.9 s → 12.0 s with one thread, ~4.5 s with 8.
+- A bit more memory: the filter doubled and two pieces per thread are in
+  flight (90 → 106 MB with `-t1`, 154 MB with `-t8` on 1 GB).
 
 ## What is in 0.0.17
 
@@ -143,7 +153,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.17.
+- [[OSREP Release History]] — 0.0.1 to 0.0.18.
 
 ## Where it comes from
 

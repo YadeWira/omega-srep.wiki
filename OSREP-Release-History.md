@@ -5,6 +5,15 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.18 — 2026-11-26
+
+`-m6` encodes 2-4.5 times faster with the same output: the finder is three
+steps (every indexed window into a complete blocked Bloom filter; the
+positions that pass it, by 256 KiB pieces on `-t` threads; the table,
+lookups and extension in order on one thread). Word-at-a-time compares, a
+block pass without per-block copies. ytool's 1.04 GB case: 19.9 s → 12.0 s
+(`-t1`), 4.2-4.8 s (`-t8`). Output bytes unchanged.
+
 ## 0.0.17 — 2026-11-26
 
 Stdin over 32 MiB goes to a temporary file (`--temp=DIR`, default the
