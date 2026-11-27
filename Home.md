@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.18 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.19 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.18
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.19
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -52,6 +52,20 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 0.05 %), compression time ties or wins (TILIN.tar `-m1` with 4 threads:
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
+
+## What is in 0.0.19
+
+- **`osrep_run`, the command line as a library function:** `libosrep`
+  (`osrep.h`) runs an `osrep` command line in the caller's process, in the
+  form of libsrep's `srep_run(argc, argv, in, out, err)`: the CLI's bytes
+  and exit codes, "-" on the given handles (POSIX descriptors, Windows
+  HANDLEs), messages on `err`, never ends the process, frees what it
+  allocated, and calls may run at the same time. Binaries of the library
+  for Linux x64/x86 and Windows x64/x86 are on the release page. A Free
+  Pascal program can link the same code in (`src/pascal/osrep_cli.pas`,
+  in `osrep-unit-0.0.19.tar.gz`).
+- **Fix:** `-dup`, `-m1` and `-m2` wrote a broken archive to a pipe (to a
+  file they were fine). A failed `-d` or encode now deletes its output file.
 
 ## What is in 0.0.18
 
@@ -153,7 +167,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.18.
+- [[OSREP Release History]] — 0.0.1 to 0.0.19.
 
 ## Where it comes from
 

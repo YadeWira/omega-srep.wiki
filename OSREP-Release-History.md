@@ -5,6 +5,16 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.19 — 2026-11-27
+
+`osrep_run()` in `libosrep`: the command line as a function, in the form of
+libsrep's `srep_run()` (ytool runs OSREP in its own process). The CLI moved
+to `src/pascal/osrep_cli.pas` (no `Halt`, no globals) and is that function.
+libosrep builds for Windows (`osrep.dll`, x64/x86). Fixes: `-dup`/`-m1`/`-m2`
+to a pipe wrote a broken archive; a failed `-d` or encode deletes the output
+file it created. Tested with a 20-round in-process loop (and under
+AddressSanitizer), on Linux x86 and on Windows 10 x64/x86. Formats unchanged.
+
 ## 0.0.18 — 2026-11-26
 
 `-m6` encodes 2-4.5 times faster with the same output: the finder is three

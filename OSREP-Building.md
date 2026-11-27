@@ -32,6 +32,7 @@ bash tests/v6_encode.sh
 bash tests/native_cdc.sh
 bash tests/native_match.sh
 bash tests/lib.sh          # libosrep + C ABI
+bash tests/lib_run.sh      # osrep_run in a loop, and under AddressSanitizer
 bash tests/lib_7z.sh       # 7-Zip/7-Zip-zstd, optional
 ```
 
