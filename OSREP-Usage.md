@@ -124,11 +124,16 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 -memN      memory budget: N MB, or use kb/mb/gb
 -hash-     no per-block digest
 --seed=N   deterministic VHASH seed (0 = CLI default)
+--temp=DIR stdin over 32 MiB goes to a temporary file in DIR
 -dup       dedup pre-pass
 -d         decompress
 --verify   verify without restoring
 -i         info
 ```
+
+`--align=`, `--seed=` and `--temp=` may also be written with one dash
+(`-align=4`), as in srep. The output may not be the input file itself (or,
+for `-d`, the archive): that is refused with exit code 2.
 
 `-tN` does not change the archive: blocks are encoded independently and
 written in order, so the `.osr` is byte-identical for every thread count.

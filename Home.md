@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.19 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.20 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.19
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.20
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -54,7 +54,17 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.0.19
+## What is in 0.0.20
+
+- **Fix:** an output that is the input file (`osrep -dup z.bin z.bin`, also
+  through `./`, a link or another case on Windows) is refused with exit
+  code 2 before anything is written. Before, `-dup`, `-m1` and `-m2`
+  replaced the input with its archive.
+- `-align=`, `-seed=` and `-temp=` are accepted with one dash, as in srep;
+  `-tempx` is an unknown option (not a bad `-t`); `-m3 -m6` says "only one
+  method". Formats and archives are unchanged.
+
+## What was new in 0.0.19
 
 - **`osrep_run`, the command line as a library function:** `libosrep`
   (`osrep.h`) runs an `osrep` command line in the caller's process, in the
@@ -64,7 +74,7 @@ Details on the [OREP](OREP) page.
   allocated, and calls may run at the same time. Binaries of the library
   for Linux x64/x86 and Windows x64/x86 are on the release page. A Free
   Pascal program can link the same code in (`src/pascal/osrep_cli.pas`,
-  in `osrep-unit-0.0.19.tar.gz`).
+  in `osrep-unit-0.0.x.tar.gz`).
 - **Fix:** `-dup`, `-m1` and `-m2` wrote a broken archive to a pipe (to a
   file they were fine). A failed `-d` or encode now deletes its output file.
 
@@ -168,7 +178,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.19.
+- [[OSREP Release History]] — 0.0.1 to 0.0.20.
 
 ## Where it comes from
 

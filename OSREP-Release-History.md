@@ -5,6 +5,17 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.20 — 2026-12-04
+
+Command-line fixes reported by ytool; formats and archives unchanged.
+An output that is the input file (any name for it: `./`, hard and symbolic
+links, another case on Windows), or for `-d` the archive, is a command-line
+error (2) before anything is read or written; before, `-dup`, `-m1` and
+`-m2` replaced the input with its archive and exited with 0. `-align=`,
+`-seed=` and `-temp=` are accepted with one dash (srep 4.00's spelling).
+`-t`/`-b`/`-l`/`-c`/`-a` take a number only when a digit follows
+(`-tempx` is an unknown option). `-m3 -m6`: "only one method (-m0..-m6)".
+
 ## 0.0.19 — 2026-11-27
 
 `osrep_run()` in `libosrep`: the command line as a function, in the form of
