@@ -125,6 +125,7 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 -hash-     no per-block digest
 --seed=N   deterministic VHASH seed (0 = CLI default)
 --temp=DIR stdin over 32 MiB goes to a temporary file in DIR
+--recompress  compress an input that already is an OSREP archive
 -dup       dedup pre-pass
 -d         decompress
 --verify   verify without restoring
@@ -132,7 +133,9 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 ```
 
 `--align=`, `--seed=` and `--temp=` may also be written with one dash
-(`-align=4`), as in srep. The output may not be the input file itself (or,
+(`-align=4`), as in srep, and srep's `-m3f`/`-m3o` (= `-m3`) and `-mx`
+(= `-m5`) are accepted. An input that changes while it is compressed is an
+error (3); Ctrl+C deletes the partial output. The output may not be the input file itself (or,
 for `-d`, the archive): that is refused with exit code 2.
 
 `-tN` does not change the archive: blocks are encoded independently and

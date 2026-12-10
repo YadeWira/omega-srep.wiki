@@ -5,6 +5,18 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.21 — 2026-12-09
+
+From SREP 4.01's documented behaviour, checked against OSREP by running both;
+formats and archives unchanged. An input file whose size or modification
+time changes during the run is an I/O error (3) and the output is deleted
+(`-m6` reads twice; a file written to meanwhile gave an archive of neither
+version, with exit 0). The program deletes its partial output on Ctrl+C,
+SIGTERM, SIGHUP and Windows console events, and reopens a closed
+stdin/stdout/stderr on the null device. An input that already is an OSREP
+archive is refused unless `--recompress`. `-m0f`..`-m5f`, `-m0o`..`-m5o`
+are `-m0`..`-m5` and `-mx` is `-m5`.
+
 ## 0.0.20 — 2026-12-04
 
 Command-line fixes reported by ytool; formats and archives unchanged.
