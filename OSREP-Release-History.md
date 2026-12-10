@@ -5,6 +5,16 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.22 — 2026-12-09
+
+`-v`/`-v1`: a summary line on stderr at the end (`OSREP: <in> -> <out>
+bytes (<pct> %), <s> s, <rate> MiB/s`); `-v2`: also a progress line every
+half second. Formats and archives unchanged. The `osrep-unit` package's
+units pick their objects by target, so one `-Fo<pkg>/obj` serves all five
+targets (`obj/<target>/` kept). srep's `-d<N>` was measured and not added:
+`-m6` + xz is smaller than srep `-d64mb`/`-d256mb` + xz on silesia,
+versions and zpaqstd-history.
+
 ## 0.0.21 — 2026-12-09
 
 From SREP 4.01's documented behaviour, checked against OSREP by running both;

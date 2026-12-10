@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.21 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.22 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.21
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.22
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -54,7 +54,17 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.0.21
+## What is in 0.0.22
+
+- `-v` prints a summary line at the end (bytes in and out, share, time,
+  MiB/s); `-v2` also a progress line every half second. Both on stderr; the
+  archive is the same with or without them.
+- The `osrep-unit` package takes one `-Fo<pkg>/obj` for every target (Linux
+  x86_64/x86/arm64, Windows x64/x86): the units pick their objects.
+- Measured srep's `-d<N>` dictionary against `-m6`: `-m6` is smaller on all
+  three test files, so OSREP has no `-d`.
+
+## What was new in 0.0.21
 
 - **Fix:** an input file that changes while it is being compressed is an
   error (exit 3, no output) instead of a silently wrong archive.
@@ -189,7 +199,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.21.
+- [[OSREP Release History]] — 0.0.1 to 0.0.22.
 
 ## Where it comes from
 

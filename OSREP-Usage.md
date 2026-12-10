@@ -126,6 +126,7 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 --seed=N   deterministic VHASH seed (0 = CLI default)
 --temp=DIR stdin over 32 MiB goes to a temporary file in DIR
 --recompress  compress an input that already is an OSREP archive
+-v, -v1    a summary line at the end (stderr); -v2 also the progress
 -dup       dedup pre-pass
 -d         decompress
 --verify   verify without restoring
