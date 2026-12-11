@@ -115,7 +115,7 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 ## Options
 
 ```
--bN (MB; kb/mb/gb, or bytes with b)        block size (default 8 MiB)
+-bN        block size, N MB (or kb/mb/gb, bytes with b; default 8 MiB, at least 4 KiB)
 -lN        minimum match length (default 512 with -m6, 4 with -m0..-m5)
 --align=N  -m6: match lengths are multiples of N (default 16)
 -cN        hash insertion stride (default 1)
