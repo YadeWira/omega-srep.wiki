@@ -115,7 +115,7 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 ## Options
 
 ```
--bN        block size (default 8 MiB)
+-bN (MB; kb/mb/gb, or bytes with b)        block size (default 8 MiB)
 -lN        minimum match length (default 512 with -m6, 4 with -m0..-m5)
 --align=N  -m6: match lengths are multiples of N (default 16)
 -cN        hash insertion stride (default 1)
@@ -127,6 +127,8 @@ give zpaq a better stream (see [[OSREP Dedup]]).
 --temp=DIR stdin over 32 MiB goes to a temporary file in DIR
 --recompress  compress an input that already is an OSREP archive
 -v, -v1    a summary line at the end (stderr); -v2 also the progress
+-delete    delete the input after success (an encode is checked first)
+-MN        with -d: refuse an archive needing more than N MB to decode
 -dup       dedup pre-pass
 -d         decompress
 --verify   verify without restoring

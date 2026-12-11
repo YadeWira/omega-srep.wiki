@@ -5,6 +5,17 @@ stable release. The full notes for each version are in the repository
 (`docs/release-0.0.x.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.0.23 — 2026-12-11
+
+srep compatibility; formats and archives unchanged. Fix: a bare `-b<N>` is
+megabytes as in srep (it was bytes: `-b32` gave 32-byte blocks, found by
+Testillo); `b` writes bytes, under 4 KiB is refused. `-d -M<N>` refuses an
+archive that needs more decode memory (v7 measured before writing);
+srep's `-mem` with `-d` is the same. No file names with stdin and stdout
+both a pipe or file: stdin to stdout. `-delete` (checked first). `-V`,
+`--decompress`, `--info`, `-s-`/`-s`/`-s+`; `-s<N>`, `-rem`, `-ia-`,
+`-mmap`, `-slp`, `-pc` ignored.
+
 ## 0.0.22 — 2026-12-09
 
 `-v`/`-v1`: a summary line on stderr at the end (`OSREP: <in> -> <out>

@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.22 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.0.23 (pre-release).** Every `0.0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.22
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.23
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -36,10 +36,10 @@ verification and inspection.
 **[OREP](OREP)** is a one-pass streaming long-range dedup written for PArc
 as a clean-room MIT replacement for FreeArc's REP, with its own stream
 format (version 4, **frozen on 2026-11-21**) and release line: latest
-**orep-v0.0.12** (pre-release, 2026-12-02),
-https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.12
+**orep-v0.0.13** (pre-release, 2026-12-11),
+https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.13
 
-0.0.12 prints the requested help (`-h`, `--help`) to stdout with exit code 0
+0.0.13 deletes its output after a failure or Ctrl+C, refuses output = input and an OREP stream as input (`--recompress`), adds `-i`, `--verify`, `-v2` and defaults to 2 threads; streams are unchanged. 0.0.12 prints the requested help (`-h`, `--help`) to stdout with exit code 0
 and adds `--version`; streams are unchanged. 0.0.11 fixes the CLI for FreeArc's `<stdin> <stdout>` external compressors
 on Windows (issue #2); the format and the unit are 0.0.10's. 0.0.10 adds a flags field to the header (format 4) and was tested before
 the freeze: over 4 GiB (64 and 32 bits), a big-endian CPU, streaming edge
@@ -54,7 +54,18 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.0.22
+## What is in 0.0.23
+
+- **Fix:** `-b32` is 32 MB, as in srep; it was 32 bytes (an archive twice
+  the input). Bytes are written `-b65536b`; under 4 KiB is refused.
+- `-d -M<N>` refuses an archive that needs more memory to decode (exit 3,
+  no output); srep's `-mem<N>` with `-d` is the same.
+- `osrep < in > out` with no file names, as srep; `-delete` (after an
+  encode, only once the archive decodes to the input).
+- srep's `-V`, `--decompress`, `--info`, `-s-`/`-s`/`-s+`; `-s<N>`, `-rem`,
+  `-ia-`, `-mmap`, `-slp`, `-pc` accepted and ignored.
+
+## What was new in 0.0.22
 
 - `-v` prints a summary line at the end (bytes in and out, share, time,
   MiB/s); `-v2` also a progress line every half second. Both on stderr; the
@@ -199,7 +210,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.22.
+- [[OSREP Release History]] — 0.0.1 to 0.0.23.
 
 ## Where it comes from
 

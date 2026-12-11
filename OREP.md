@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.12 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.13 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, **frozen on 2026-11-21**; pinned by `tests/fixtures/orep4/`)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -15,6 +15,8 @@ lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 ```
 orep [options] <in> <out>       encode
 orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
+orep --verify [-M<size>] <in>   decode and check, writing nothing
+orep -i <in>                    the stream's settings
 
   -w<size>   window (max distance), default 512m; k/m/g suffixes
   -l<n>      shortest match, >= 16, default 64 (32 for text)
@@ -24,10 +26,12 @@ orep -d [options] <in> <out>    decode      ("-" = stdin/stdout)
   -D<size>   leave matches nearer than this to the backend, default 0
   -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
   -r<n>      leave matches over a run of one byte shorter than n to the backend, default 0
-  -t<n>      encoder threads, default 1 (the output is the same with any n)
+  -t<n>      encoder threads, default 2 (1 on one CPU); the output is the same with any n
   -y<us>     with -t: how long an idle thread spins before it sleeps, default 2000
   -M<size>   decode: refuse streams that need more memory
-  -q         quiet
+  --recompress  encode an input that already is an OREP stream
+  -v, -v1    the summary line (default); -v2 also the progress
+  -q, -v0    quiet
 ```
 
 Suggested settings by backend: `-l64 -a4` in front of a normal-mode lzma
@@ -71,6 +75,11 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.13 — 2026-12-11.** CLI only, streams unchanged: the output
+  is deleted after any failure and on Ctrl+C/SIGTERM/SIGHUP (Windows console
+  events); output = input refused (exit 2); an OREP stream as encode input
+  refused without `--recompress`; `-i`, `--verify`, `-v2`; `-t` defaults to
+  2; a bad command line says what is wrong before the help.
 - **orep-v0.0.12 — 2026-12-02.** CLI only: `-h`, `-?` and `--help` print
   the help to stdout and exit with 0 (they printed it to stderr with exit
   code 2, like a bad command line); `--version` is new. Bad command lines
