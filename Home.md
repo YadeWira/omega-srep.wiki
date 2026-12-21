@@ -36,10 +36,10 @@ verification and inspection.
 **[OREP](OREP)** is a one-pass streaming long-range dedup written for PArc
 as a clean-room MIT replacement for FreeArc's REP, with its own stream
 format (version 4, **frozen on 2026-11-21**) and release line: latest
-**orep-v0.0.13** (pre-release, 2026-12-11),
-https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.13
+**orep-v0.0.14** (pre-release, 2026-12-21),
+https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.14
 
-0.0.13 deletes its output after a failure or Ctrl+C, refuses output = input and an OREP stream as input (`--recompress`), adds `-i`, `--verify`, `-v2` and defaults to 2 threads; streams are unchanged. 0.0.12 prints the requested help (`-h`, `--help`) to stdout with exit code 0
+0.0.14 makes the two-thread default work on Linux. 0.0.13 deletes its output after a failure or Ctrl+C, refuses output = input and an OREP stream as input (`--recompress`), adds `-i`, `--verify`, `-v2` and defaults to 2 threads; streams are unchanged. 0.0.12 prints the requested help (`-h`, `--help`) to stdout with exit code 0
 and adds `--version`; streams are unchanged. 0.0.11 fixes the CLI for FreeArc's `<stdin> <stdout>` external compressors
 on Windows (issue #2); the format and the unit are 0.0.10's. 0.0.10 adds a flags field to the header (format 4) and was tested before
 the freeze: over 4 GiB (64 and 32 bits), a big-endian CPU, streaming edge
