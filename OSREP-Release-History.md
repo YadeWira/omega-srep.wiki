@@ -2,8 +2,15 @@
 
 All releases up to 1.0.0 are **pre-releases**. `1.0.0` will be the first
 stable release. The full notes for each version are in the repository
-(`docs/release-0.0.x.md`) and on the
+(`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
+
+## 0.1.0 — 2026-12-22
+
+Speed and memory; formats, command line and archives unchanged. macOS uses
+several threads (Free Pascal reports one CPU there). `-m6`'s scan loop was
+rewritten (a few percent faster) and its input window is 8 MiB instead of 32
+from `-l512` up: 68 to 44 MB of peak memory on silesia. Follows 0.0.23.
 
 ## 0.0.23 — 2026-12-11
 

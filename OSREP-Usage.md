@@ -62,7 +62,8 @@ osrep -l32 --align=1 big.tar big.osr       # no backend
 - `-cN`: index stride (default `-l/2`).
 
 The encoder reads the input by position, so it must be re-readable; stdin
-is copied into memory first. RSS is 39–106 MB at `-l512`; with `-l32` the
+larger than 32 MiB goes to a temporary file first. Peak memory at `-l512` is
+18–145 MB on the scoreboard corpora (0.1.0, 8 threads); with `-l32` the
 index takes up to ~1 GB per GB of input. The decoder keeps only the pages
 that later matches still copy from: 12–62 MB at `-l512`, 25–70 MB at
 `-l32 --align=1` on the scoreboard corpora.

@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.0.23 (pre-release).** Every `0.0.x` release is a pre-release;
+**Status: 0.1.0 (pre-release).** Every `0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.0.23
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.1.0
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -54,7 +54,13 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.0.23
+## What is in 0.1.0
+
+- On macOS `osrep` now uses several threads (it ran on one).
+- `-m6` encodes a little faster, and with the default `-l512` uses less
+  memory (8 MiB input window). Archives are byte-identical to 0.0.23.
+
+## What was new in 0.0.23
 
 - **Fix:** `-b32` is 32 MB, as in srep; it was 32 bytes (an archive twice
   the input). Bytes are written `-b65536b`; under 4 KiB is refused.
@@ -210,7 +216,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.0.23.
+- [[OSREP Release History]] — 0.0.1 to 0.1.0.
 
 ## Where it comes from
 
