@@ -5,6 +5,17 @@ stable release. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.1.2 — 2026-12-24
+
+Data-loss fixes; formats and valid archives unchanged. Inputs of 2 GiB and
+more with `-m1`, `-m2` or `-dup` (and the library's in-memory
+`osrep_compress`) gave a wrong archive with exit code 0: compress those
+originals again. An existing output is replaced only when the new one is
+complete (a failed `-d` deleted it). The `-dup` restore's temporary file is
+private and honours `--temp`. Blocks of 2 GiB and more decode whole.
+`osrep_compress_file` refuses output = input in every method. Embedders of
+`osrep_m6.pas` need the unit `osrep_tempfile.pas` too.
+
 ## 0.1.1 — 2026-12-24
 
 The embeddable `-m6` API uses the threads it is given:
