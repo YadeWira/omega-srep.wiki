@@ -5,6 +5,15 @@ stable release. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.2.1 — 2026-12-24
+
+Archives unchanged. The x86 program and the units start on Windows XP again
+(they imported a Vista function). Progress and cancel hooks for embedders
+(`OsrepSetHooks` in `osrep_format.pas`, `OSREP_M6_E_CANCELLED`), and
+`-dOSREP_NO_THREADS` for static Linux executables; `-m3` to `-m5` no longer end
+a Unix program without `cthreads`. Format v6 is frozen; overlapping matches,
+which OSREP never writes, now decode in one way only.
+
 ## 0.2.0 — 2026-12-24
 
 Trial release on the way to 1.0.0; formats unchanged, and archives without the

@@ -18,13 +18,13 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.2.0 (pre-release).** Every `0.x` release is a pre-release;
+**Status: 0.2.1 (pre-release).** Every `0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.2.0
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.2.1
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
-  [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
+  [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md) (frozen on 2026-12-24)
 - Scoreboard against SREP, REP and Omega: [`docs/scoreboard.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/scoreboard.md)
 - CLI contract: [`spec/cli.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/cli.md)
 - Benchmarks: [`docs/benchmarks.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/benchmarks.md)
@@ -54,7 +54,14 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.2.0
+## What is in 0.2.1
+
+- **Windows XP:** the x86 program starts there again.
+- **For programs that embed OSREP:** progress and cancel hooks
+  (`OsrepSetHooks`), and `-dOSREP_NO_THREADS` for static Linux executables.
+- The v6 format is frozen, as v7 is. Archives are those of 0.2.0.
+
+## What was new in 0.2.0
 
 - **`--for=xz`, `--for=zstd`, `--for=zpaq`:** `-m6` tuned for the program that
   compresses the archive afterwards. With `zpaq -m1` it was smaller on all
@@ -252,7 +259,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.2.0.
+- [[OSREP Release History]] — 0.0.1 to 0.2.1.
 
 ## Where it comes from
 
