@@ -18,10 +18,9 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.2.1 (pre-release).** Every `0.x` release is a pre-release;
-`1.0.0` will be the first stable release.
+**Status: 1.0.0, the first stable release** (2026-12-24).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.2.1
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/osrep-v1.0.0
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md) (frozen on 2026-12-24)
@@ -54,7 +53,22 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.2.1
+## What 1.0.0 promises
+
+For every 1.x release:
+
+- v6 and v7 archives are always read; both formats are frozen.
+- The options and exit codes of the command line, the C library and the Pascal
+  units for embedders do not change; new things may be added.
+- Not promised: that a later version writes the same bytes. It may compress
+  better.
+
+The full text is in the
+[README](https://github.com/YadeWira/omega-srep/blob/osrep/README.md#stability).
+Archives are those of 0.2.1. Tags of stable releases start with `osrep-`:
+`v1.0.0` to `v3.0.0` belong to Omega SREP, the previous project.
+
+## What was new in 0.2.1
 
 - **Windows XP:** the x86 program starts there again.
 - **For programs that embed OSREP:** progress and cancel hooks
@@ -259,7 +273,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.2.1.
+- [[OSREP Release History]] — 0.0.1 to 1.0.0.
 
 ## Where it comes from
 

@@ -1,9 +1,14 @@
 # OSREP release history
 
-All releases up to 1.0.0 are **pre-releases**. `1.0.0` will be the first
-stable release. The full notes for each version are in the repository
+1.0.0 is the first stable release; every 0.x release was a **pre-release**. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
+
+## 1.0.0 — 2026-12-24
+
+First stable release, tag `osrep-v1.0.0`. Archives are those of 0.2.1. The
+README has a stability promise for the 1.x series. The 7-Zip plugin reports its
+version with the major number (10000).
 
 ## 0.2.1 — 2026-12-24
 
