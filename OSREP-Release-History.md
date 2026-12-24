@@ -5,6 +5,16 @@ stable release. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.1.3 — 2026-12-24
+
+Formats and archives unchanged. 32-bit programs with `-m1`, `-m2` or `-dup`
+archived only a part of an input over 4 GiB, with exit code 0 (found by
+ytool): compress those originals again; they now refuse 2 GiB and more.
+Declared sizes are checked before memory is allocated, and v6 match work is
+bounded. The v7 decoder frees pages sooner. Errors name a newer format and a
+digest type that is not implemented; `--verify` refuses the latter. Automatic
+tests on Linux and Windows, a v6 fuzzer, and rewritten specifications.
+
 ## 0.1.2 — 2026-12-24
 
 Data-loss fixes; formats and valid archives unchanged. Inputs of 2 GiB and

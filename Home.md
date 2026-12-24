@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.1.2 (pre-release).** Every `0.x` release is a pre-release;
+**Status: 0.1.3 (pre-release).** Every `0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.1.2
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.1.3
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -54,7 +54,16 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.1.2
+## What is in 0.1.3
+
+- **Data-loss fix for 32-bit programs:** `-m1`, `-m2` and `-dup` archived only
+  a part of an input over 4 GiB, with exit code 0. They now refuse it. `-m6`
+  and the 64-bit programs were not affected.
+- Small forged archives no longer take gigabytes of memory or minutes of CPU.
+- Decoding very long repeats takes much less memory (1 GB of zeros: 16 MB
+  instead of 1007).
+
+## What was new in 0.1.2
 
 - **Data-loss fix:** inputs of 2 GiB and more with `-m1`, `-m2` or `-dup` gave
   a wrong archive with exit code 0. Compress those originals again. The
@@ -232,7 +241,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.1.2.
+- [[OSREP Release History]] — 0.0.1 to 0.1.3.
 
 ## Where it comes from
 
