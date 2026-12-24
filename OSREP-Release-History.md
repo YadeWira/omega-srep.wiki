@@ -5,6 +5,15 @@ stable release. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.1.1 — 2026-12-24
+
+The embeddable `-m6` API uses the threads it is given:
+`TOsrepM6Params.Threads` was ignored. 1 (the default) is unchanged, 0 is one
+per CPU up to 8; same stream for any value. `OsrepM6EncMem` counts them.
+Without `cthreads`, or if a thread cannot start, it goes on with fewer.
+Formats, command line and archives unchanged. macOS support is theoretical
+from now on: not tested on a Mac.
+
 ## 0.1.0 — 2026-12-22
 
 Speed and memory; formats, command line and archives unchanged. macOS uses

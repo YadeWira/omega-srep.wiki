@@ -93,6 +93,6 @@ both variants and compare the `.osr` byte for byte.
 | Linux x86 | cross + native 32-bit | yes |
 | Linux ARM64 | cross + qemu | yes |
 | Windows x86/x64 | FPC + mingw | wine, Win10, Win7 SP1 |
-| macOS ARM64 | GitHub Actions | yes |
+| macOS ARM64 | GitHub Actions | theoretical support, not tested per release |
 
 
