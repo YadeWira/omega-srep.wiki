@@ -5,6 +5,17 @@ stable release. The full notes for each version are in the repository
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 0.2.0 — 2026-12-24
+
+Trial release on the way to 1.0.0; formats unchanged, and archives without the
+new option are those of 0.1.3. `--for=xz|zstd|zpaq` (and `--window`) tunes
+`-m6` for the program that comes next, also in `libosrep` (`backend`,
+`window_mb`) and in `osrep_m6.pas` (`OsrepM6ParamsFor`). `libosrep` API 3 takes
+method 6 and `align`, adds `osrep_api_version()`, and its file calls leave
+nothing behind after an error. `-m6` decodes with about 17 % less CPU. `-i`
+prints the real format. `-l`, `-c` and `-a` over 2147483647 and a directory as
+the input are errors.
+
 ## 0.1.3 — 2026-12-24
 
 Formats and archives unchanged. 32-bit programs with `-m1`, `-m2` or `-dup`

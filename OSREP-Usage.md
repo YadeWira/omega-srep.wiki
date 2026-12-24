@@ -51,7 +51,9 @@ are for a backend behind it:
 
 ```sh
 osrep big.tar big.osr                      # -l512 --align=16: xz, zstd, zpaq -m5
-osrep -l64 --align=1 big.tar big.osr       # zpaq -m1 (plain LZ77 backend)
+osrep --for=zpaq big.tar big.osr           # zpaq -m1 (plain LZ77 backend)
+osrep --for=xz big.tar big.osr             # xz -9, several versions of large programs
+osrep --for=xz --window=256mb big.tar big.osr   # an xz with a 256 MiB dictionary
 osrep -l32 --align=1 big.tar big.osr       # no backend
 ```
 

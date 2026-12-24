@@ -18,10 +18,10 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 0.1.3 (pre-release).** Every `0.x` release is a pre-release;
+**Status: 0.2.0 (pre-release).** Every `0.x` release is a pre-release;
 `1.0.0` will be the first stable release.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.1.3
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/v0.2.0
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md)
@@ -54,7 +54,18 @@ smaller than with REP, only 13 of 198 cases are larger (all by under
 5.71 s, like REP, with less CPU), and the decoder stage alone ties REP.
 Details on the [OREP](OREP) page.
 
-## What is in 0.1.3
+## What is in 0.2.0
+
+- **`--for=xz`, `--for=zstd`, `--for=zpaq`:** `-m6` tuned for the program that
+  compresses the archive afterwards. With `zpaq -m1` it was smaller on all
+  eight files measured (0.6 to 38 %). With `xz -9`, 13 to 15 % smaller when the
+  same data comes back farther than its dictionary, and about the same
+  otherwise. It takes more CPU and memory.
+- **Libraries:** `libosrep` writes `-m6` archives (API 3), and `osrep_m6.pas`
+  has `OsrepM6ParamsFor`.
+- Decoding `-m6` takes about 17 % less CPU; `osrep -i` tells v6 from v7.
+
+## What was new in 0.1.3
 
 - **Data-loss fix for 32-bit programs:** `-m1`, `-m2` and `-dup` archived only
   a part of an input over 4 GiB, with exit code 0. They now refuse it. `-m6`
@@ -241,7 +252,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 0.1.3.
+- [[OSREP Release History]] — 0.0.1 to 0.2.0.
 
 ## Where it comes from
 
