@@ -4,6 +4,22 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.2.0 — 2026-12-25
+
+- **32 bits:** `-m1`, `-m2` and `-dup` take inputs of any size and read them by
+  parts (380 MB with `-m1`: 134 MB of memory, 1,367 before). The Windows x86
+  programs can use up to 4 GB on 64-bit Windows.
+- **Fixed:** a named pipe as the input made an empty archive with exit 0; it is
+  now error 3 (use stdin). Low memory with several threads could abort; it is
+  now error 3. `-M` counts all the memory of a v6 archive.
+- **`-m7` (still experimental):** v8 archives declare their limits (largest
+  block, 256 MiB at most; largest patch area; longest distance). The archives
+  of 1.1.x are still read; 1.1.x does not read the new ones.
+- **Pascal:** `osrep_v6`, a public unit for `-m0` to `-m5`, and decoding from
+  file to file with little memory for v6, v7 and v8.
+
+v6 and v7 archives are byte for byte those of 1.1.2.
+
 ## 1.1.2 — 2026-12-25
 
 A read error on stdin was taken for the end of the input: `osrep - out < file`

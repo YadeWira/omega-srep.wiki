@@ -14,6 +14,7 @@ osrep -i input.osr                 # blocks, sizes, hash ids
 osrep --version
 ```
 
+A named input must be a file: for a pipe use stdin (`command | osrep - out.osr`).
 `-` is stdin as input and stdout as output. If the input is `-` and no output
 is given, the output is stdout too.
 
@@ -50,6 +51,8 @@ free, so the LZ methods share the format and change only the parse.
 program. Put xz or zstd behind it and compare the final size: the `.osr` alone
 may be larger than that of `-m6`. Defaults: `-l128`, blocks of 32 MiB. `-l64`
 finds a little more and costs more time and memory.
+
+Blocks (`-b`) have 256 MiB at most.
 
 **Its format, v8, is a draft:** a later version may not read these archives.
 Do not delete the originals.

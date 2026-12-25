@@ -8,7 +8,8 @@ and
 [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md).
 
 `-m7` (1.1.0, experimental) writes **v8** (`OSR8`), a draft: v7 plus patches
-over the matches and a place for extensions. See
+over the matches, a place for extensions and, since 1.2.0, the limits of the
+archive (largest block and patch area, longest distance). See
 [`spec/format-v8.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v8.md).
 
 ## v7 (frozen in 0.0.15)
