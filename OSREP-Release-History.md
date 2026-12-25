@@ -4,6 +4,14 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.0.1 — 2026-12-25
+
+`--for=xz` and `--for=zstd` could take a near repeat for a far one, because the
+finder compared two different repeats. Archives always restored correctly, and
+those of 1.0.0 are right; sizes change very little. Programs that build the
+Pascal units with `-Co` could stop with an arithmetic overflow. Without those
+options, archives are byte for byte those of 1.0.0.
+
 ## 1.0.0 — 2026-12-24
 
 First stable release, tag `osrep-v1.0.0`. Archives are those of 0.2.1. The
