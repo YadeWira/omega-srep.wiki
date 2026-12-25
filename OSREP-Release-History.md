@@ -4,6 +4,13 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.1.2 — 2026-12-25
+
+A read error on stdin was taken for the end of the input: `osrep - out < file`
+on failing storage made a valid archive of only the part it had read and
+exited with 0. It is now error 3. Inputs given by name were never affected.
+The archives are those of 1.1.1.
+
 ## 1.1.1 — 2026-12-25
 
 32-bit programs with large inputs: `-m6` and `-m7` reserved only a part of an

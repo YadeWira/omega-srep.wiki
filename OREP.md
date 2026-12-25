@@ -5,7 +5,7 @@ backend compressor (lzma, zstd...). It was written for **PArc** as an MIT
 replacement for FreeArc's REP (GPL): clean-room, with its own format. It
 lives in the OSREP repository with its own release line (`orep-vX.Y.Z`).
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.14 (pre-release)
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/orep-v0.0.15 (pre-release)
 - Format: [`spec/orep-format.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/orep-format.md) (version 4, **frozen on 2026-11-21**; pinned by `tests/fixtures/orep4/`)
 - Design, API and measurements: [`docs/orep.md`](https://github.com/YadeWira/omega-srep/blob/osrep/docs/orep.md) (Spanish)
 - Source: `src/orep/orep.pas` (unit, decoder, Pascal reference), `src/c/orep_core.c` (native match finder and CRC)
@@ -22,11 +22,11 @@ orep -i <in>                    the stream's settings
   -l<n>      shortest match, >= 16, default 64 (32 for text)
   -b<size>   block size, a power of two 64k..64m, default 4m
   -a<n>      keep literals aligned to n (at most -l); default 0 = per block (1 text, 4 binary)
-  -s<n>      anchor density 1..64, default 4
+  -s<n>      anchor density 1..64, default 4, and 8 from -l512
   -D<size>   leave matches nearer than this to the backend, default 0
   -c<n>      candidates per anchor 1..4, default 4 (1: fastest)
   -r<n>      leave matches over a run of one byte shorter than n to the backend, default 0
-  -t<n>      encoder threads, default 2 (1 on one CPU); the output is the same with any n
+  -t<n>      encoder threads, default 4 (fewer with fewer CPUs); the output is the same with any n
   -y<us>     with -t: how long an idle thread spins before it sleeps, default 2000
   -M<size>   decode: refuse streams that need more memory
   --recompress  encode an input that already is an OREP stream
@@ -55,7 +55,10 @@ while it waits for the search, `P.OnWorkerTryBusy` (non-blocking) makes OREP
 never wait for a token (with a full budget it works like one thread), and
 `P.SpinUs` sets how long idle threads spin (0.0.6). The decoder can hand
 out its checked output without a copy (`OrepDecPeek` / `OrepDecSkip`) and
-keep its memory between streams (`OrepDecReset`) (0.0.7). If the caller holds a
+keep its memory between streams (`OrepDecReset`) (0.0.7). The encoder can
+read straight into its window (`OrepEncRoom` / `OrepEncFilled`) and, with
+`P.DirectOut`, hand out long literal runs without a copy (`OrepEncPeek` /
+`OrepEncSkip`) (0.0.15). If the caller holds a
 token and the budget can run out, set the caller hooks or `OnWorkerTryBusy`.
 The release's `orep-unit-<ver>.tar.gz`
 has the unit, the C source and the core object for each Linux/Windows target.
@@ -75,6 +78,13 @@ corpus: tilin_512m `-l512` 0.57 s vs 0.77–0.81 s, `-l256` 0.70 s vs 0.73 s
 
 ## Release history
 
+- **orep-v0.0.15 — 2026-12-25.** Faster: 7.2 s over three test sets and four
+  `-l` values, against 9.6 s for 0.0.14 and 9.4 s for REP (REP is still
+  faster on very repetitive data at `-l32`). 4 threads by default. Twice the
+  anchors from `-l512`, and 265 MB instead of 314 at `-l32 -w96m`. Fixes: a
+  read error on the input was taken for its end (a valid stream without the
+  rest, exit 0); 32-bit programs with a table of 4 GiB or more. Same format;
+  the streams change at `-l512` and above and at `-l32` and below.
 - **orep-v0.0.14 — 2026-12-21.** Fix: on Linux the program ran one encoder
   thread by default (0.0.13 announced two). Streams unchanged.
 - **orep-v0.0.13 — 2026-12-11.** CLI only, streams unchanged: the output
