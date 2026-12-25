@@ -29,6 +29,7 @@ cat input.osr | osrep -i -
 | flag | what it does | body |
 |---|---|---|
 | `-m6` | **default**: long range, one global index over the whole input (format v7) | match table + literals |
+| `-m7` | **experimental**: as `-m6`, and repeats with changes inside (format v8, a draft) | match table + patches + literals |
 | `-m0` | stored v6 stream | literals only, no LZ, no dedup |
 | `-m1` | fixed-window CDC dedup (48-byte rolling hash, 8 KiB average) | unique chunks, stored |
 | `-m2` | order-1 CDC dedup (4 KiB min, ~64 KiB average, 520 KiB max) | unique chunks, stored |
@@ -41,7 +42,17 @@ the unique body. `-m3`..`-m5` write the LZ stream. The v6 match stream is
 free, so the LZ methods share the format and change only the parse.
 
 `-m0` with `-dup` becomes dedup + store. `-dup` without `-m` uses `-m3`;
-`-m6` does not combine with `-dup`.
+`-m6` and `-m7` do not combine with `-dup`.
+
+## `-m7` (experimental)
+
+`-m7` is `-m6` plus repeats with changes inside, such as several versions of a
+program. Put xz or zstd behind it and compare the final size: the `.osr` alone
+may be larger than that of `-m6`. Defaults: `-l128`, blocks of 32 MiB. `-l64`
+finds a little more and costs more time and memory.
+
+**Its format, v8, is a draft:** a later version may not read these archives.
+Do not delete the originals.
 
 ## `-m6` (long range)
 

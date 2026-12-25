@@ -18,9 +18,9 @@ formats are **v7** (`OSR7`, the long-range `-m6`, the default) and **v6**
 that chains the block CRCs, and a CLI for preprocessing, decompression,
 verification and inspection.
 
-**Status: 1.0.1, stable** (2026-12-25).
+**Status: 1.1.0, stable** (2026-12-25), with an experimental method, `-m7`.
 
-- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/osrep-v1.0.1
+- Latest release: https://github.com/YadeWira/omega-srep/releases/tag/osrep-v1.1.0
 - Repository: https://github.com/YadeWira/omega-srep/tree/osrep
 - Specification: [`spec/format-v7.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v7.md) (frozen in 0.0.15),
   [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md) (frozen on 2026-12-24)
@@ -57,7 +57,8 @@ Details on the [OREP](OREP) page.
 
 For every 1.x release:
 
-- v6 and v7 archives are always read; both formats are frozen.
+- v6 and v7 archives are always read; both formats are frozen. v8 (`-m7`) is
+  an experimental draft and outside the promise.
 - The options and exit codes of the command line, the C library and the Pascal
   units for embedders do not change; new things may be added.
 - Not promised: that a later version writes the same bytes. It may compress
@@ -273,7 +274,7 @@ See [[OSREP Usage]] for the method matrix and options.
 - [[OSREP Format]] — v7 and v6 container summary.
 - [[OSREP Building]] — native, Windows, ARM64 and macOS builds.
 - [[OSREP Dedup]] — `-m1`/`-m2`/`-dup`, benchmarks and guidance.
-- [[OSREP Release History]] — 0.0.1 to 1.0.1.
+- [[OSREP Release History]] — 0.0.1 to 1.1.0.
 
 ## Where it comes from
 

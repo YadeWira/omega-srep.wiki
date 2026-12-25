@@ -4,6 +4,16 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.1.0 — 2026-12-25
+
+Adds `-m7`, **experimental**: repeats with changes inside, for several versions
+of a program or a file. Against `-m6` with `xz -9`: Raspberry Pi firmware
+-41.8 %, WebKit -36.7 %, Chrome -23.6 %, Node -20.2 %, silesia -0.07 %; at worst
+0.12 % larger in 30 sets. It takes about twice the time and up to three times
+the memory to compress. It writes format v8, a **draft** that a later version
+may not read: keep the originals. Also in `libosrep` (API 4) and `osrep_m6.pas`.
+The other methods write the archives of 1.0.1.
+
 ## 1.0.1 — 2026-12-25
 
 `--for=xz` and `--for=zstd` could take a near repeat for a far one, because the

@@ -7,6 +7,10 @@ normative documents are
 and
 [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md).
 
+`-m7` (1.1.0, experimental) writes **v8** (`OSR8`), a draft: v7 plus patches
+over the matches and a place for extensions. See
+[`spec/format-v8.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v8.md).
+
 ## v7 (frozen in 0.0.15)
 
 ```
