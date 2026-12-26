@@ -4,6 +4,20 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.3.1 — 2026-12-26
+
+- **`--max-distance=N`** (`-m6`, `-m7`): no repeat from further back than N MB, so
+  decoding to a pipe takes less memory. Repeats further away are lost. Also in
+  the C library (`max_distance_mb`, API 5) and the Pascal unit.
+- **Pascal:** `OsrepM6Info` and `OsrepV6DecodeStreamMem` give the memory that a
+  stream needs to be decoded.
+- **Fixed:** a damaged list of chunks in a `-dup` archive is always reported as
+  damage, not as another size.
+- **Fixed:** sizes such as `-b0xa` (hexadecimal, ending in a letter) are megabytes,
+  as any bare number.
+
+Without the option, the archives are byte for byte those of 1.3.0.
+
 ## 1.3.0 — 2026-12-25
 
 - **Format v8 (`-m7`) is frozen:** every later 1.x reads it, and `-m7` is no

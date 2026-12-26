@@ -54,6 +54,9 @@ finds a little more and costs more time and memory.
 
 Blocks (`-b`) have 256 MiB at most.
 
+`--max-distance=N` (also with `-m6`, since 1.3.1) takes no repeat from more than
+N MB back: less memory to decode to a pipe, and a larger archive.
+
 Its format, v8, is frozen since 1.3.0. The `-m7` archives of 1.1.x were a draft:
 only 1.1.x and 1.2.0 read them.
 
