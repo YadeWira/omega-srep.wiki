@@ -4,6 +4,17 @@
 (`docs/release-<version>.md`) and on the
 [releases page](https://github.com/YadeWira/omega-srep/releases).
 
+## 1.3.0 — 2026-12-25
+
+- **Format v8 (`-m7`) is frozen:** every later 1.x reads it, and `-m7` is no
+  longer experimental. The archives of 1.2.0 are v8 already.
+- **The `-m7` archives of 1.1.x are no longer read** (error 4): they were a
+  draft without limits. Restore them with 1.2.0.
+- The limits of an archive are mandatory and its extension area has 64 KiB at
+  most.
+
+The archives are byte for byte those of 1.2.0, with every method.
+
 ## 1.2.0 — 2026-12-25
 
 - **32 bits:** `-m1`, `-m2` and `-dup` take inputs of any size and read them by

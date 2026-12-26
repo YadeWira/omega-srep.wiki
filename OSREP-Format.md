@@ -1,4 +1,4 @@
-# OSREP formats (v7 and v6)
+# OSREP formats (v7, v6 and v8)
 
 OSREP writes **v7** (`OSR7`, `-m6`, the default) and **v6** (`OSR6`,
 `-m0`..`-m5`). It does not write or read the SREP v1–v5 containers. The
@@ -7,8 +7,8 @@ normative documents are
 and
 [`spec/format-v6.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v6.md).
 
-`-m7` (1.1.0, experimental) writes **v8** (`OSR8`), a draft: v7 plus patches
-over the matches, a place for extensions and, since 1.2.0, the limits of the
+`-m7` writes **v8** (`OSR8`), frozen since 1.3.0: v7 plus patches
+over the matches, a place for extensions and the limits of the
 archive (largest block and patch area, longest distance). See
 [`spec/format-v8.md`](https://github.com/YadeWira/omega-srep/blob/osrep/spec/format-v8.md).
 

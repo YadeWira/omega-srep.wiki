@@ -30,7 +30,7 @@ cat input.osr | osrep -i -
 | flag | what it does | body |
 |---|---|---|
 | `-m6` | **default**: long range, one global index over the whole input (format v7) | match table + literals |
-| `-m7` | **experimental**: as `-m6`, and repeats with changes inside (format v8, a draft) | match table + patches + literals |
+| `-m7` | as `-m6`, and repeats with changes inside (format v8) | match table + patches + literals |
 | `-m0` | stored v6 stream | literals only, no LZ, no dedup |
 | `-m1` | fixed-window CDC dedup (48-byte rolling hash, 8 KiB average) | unique chunks, stored |
 | `-m2` | order-1 CDC dedup (4 KiB min, ~64 KiB average, 520 KiB max) | unique chunks, stored |
@@ -45,7 +45,7 @@ free, so the LZ methods share the format and change only the parse.
 `-m0` with `-dup` becomes dedup + store. `-dup` without `-m` uses `-m3`;
 `-m6` and `-m7` do not combine with `-dup`.
 
-## `-m7` (experimental)
+## `-m7`
 
 `-m7` is `-m6` plus repeats with changes inside, such as several versions of a
 program. Put xz or zstd behind it and compare the final size: the `.osr` alone
@@ -54,8 +54,8 @@ finds a little more and costs more time and memory.
 
 Blocks (`-b`) have 256 MiB at most.
 
-**Its format, v8, is a draft:** a later version may not read these archives.
-Do not delete the originals.
+Its format, v8, is frozen since 1.3.0. The `-m7` archives of 1.1.x were a draft:
+only 1.1.x and 1.2.0 read them.
 
 ## `-m6` (long range)
 
